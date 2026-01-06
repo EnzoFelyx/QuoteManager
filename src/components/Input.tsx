@@ -1,13 +1,15 @@
 import { fontFamily, colors } from '@/styles/theme';
 import { Calendar, LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
+import { StyleProp, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
 
 type Props = Omit<TextInputProps, 'value'> & {
     value?: string;
     icon?: LucideIcon
     danger?: boolean
     money?: boolean
+    percent?: boolean
+    styleContainer?: StyleProp<ViewStyle>
 };
 
 export function Input({
@@ -15,6 +17,8 @@ export function Input({
     icon: Icon,
     danger = false,
     money = false,
+    percent = false,
+    styleContainer,
     ...rest
 }: Props) {
 
@@ -33,7 +37,7 @@ export function Input({
             : colors.gray[300]
 
     return (
-        <View style={[styles.container, { borderColor }]}>
+        <View style={[styles.container, styleContainer, { borderColor }]}>
 
             {Icon ? (
                 <Icon size={20} color={activeColor} />
@@ -52,6 +56,11 @@ export function Input({
                 style={styles.input}
                 {...rest}
             />
+            {percent &&
+                <View style={{ position: 'absolute', right: 16 }}>
+                    <Text style={[styles.label, { color: activeColor }]}>%</Text>
+                </View>
+            }
         </View >
     );
 }
@@ -59,12 +68,14 @@ export function Input({
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
+        flexShrink: 1,
+        minWidth: 0,
+        height: 48,
         borderWidth: 1,
         borderRadius: 30,
         paddingHorizontal: 16,
         backgroundColor: colors.gray[100],
-        height: 48,
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
