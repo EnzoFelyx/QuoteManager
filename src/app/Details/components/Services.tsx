@@ -1,0 +1,77 @@
+import { ServiceOrder } from '@/mock/services';
+import { colors, fontFamily } from '@/styles/theme';
+import { formatToBRL } from '@/utils/MaskMoney';
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+type Props = {
+    item: ServiceOrder
+}
+
+export default function Services({ item }: Props) {
+
+    return (
+        <View style={styles.container}>
+            <View style={{ flex: 1 }}>
+                <Text style={styles.title}>{item.title}</Text>
+                <Text style={styles.description}>{item.description}</Text>
+            </View>
+            <View style={styles.totalPrice}>
+                <View style={styles.price}>
+                    <Text
+                        style={styles.brlFormart}>R$</Text>
+                    <Text style={styles.valueText}>{formatToBRL(item.value)}</Text>
+                </View>
+                <Text style={styles.quantity}>Qt: {item.quantity}</Text>
+            </View>
+        </View>
+    )
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        gap: 16
+    },
+    title: {
+        fontFamily: fontFamily.bold,
+        fontSize: 14,
+        lineHeight: 20,
+        color: colors.gray[700]
+    },
+    description: {
+        fontFamily: fontFamily.regular,
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.gray[500]
+    },
+    totalPrice: {
+        alignSelf: 'center',
+        alignItems: 'flex-end'
+    },
+    price: {
+        flexDirection: 'row',
+        gap: 4,
+        alignItems: 'baseline'
+    },
+    brlFormart: {
+        fontFamily: fontFamily.regular,
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.gray[700]
+    },
+    valueText: {
+        fontFamily: fontFamily.bold,
+        fontSize: 16,
+        lineHeight: 24,
+        color: colors.gray[700]
+    },
+    quantity: {
+        fontFamily: fontFamily.regular,
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.gray[600]
+    }
+
+})
