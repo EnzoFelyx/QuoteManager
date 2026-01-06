@@ -1,6 +1,6 @@
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
-import { Status } from '@/components/Status';
+import { Status, StatusVariant } from '@/components/Status';
 import { ServiceProps, servicesMock } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL, maskMoney } from '@/utils/MaskMoney';
@@ -16,19 +16,60 @@ type ServiceItemProps = {
     item: ServiceProps
 }
 
+type OrderBy = | 'recent' | 'old' | 'highest' | 'lowest' | null
+
 export default function Home() {
 
-    const [price, setPrice] = useState('');
-    const [search, setSearch] = useState('');
+    const navigation = useNavigation()
 
+
+    const [appliedOrderBy, setAppliedOrderBy] = useState<OrderBy>(null)
+    const [appliedStatus, setAppliedStatus] = useState<StatusVariant[]>([])
+
+    const [search, setSearch] = useState('');
     const [showModal, setShowModal] = useState<boolean>(false);
 
-    function handleChangePrice(text: string) {
-        const masked = maskMoney(text);
-        setPrice(masked);
-    }
+    const [hasActiveFilter, setHasActiveFilter] = useState(false)
 
-    const navigation = useNavigation()
+    const isFilterActive = search.length > 0 || hasActiveFilter
+
+    const filteredServices = servicesMock
+        .filter(service => {
+            if (search.trim()) {
+                const searchText = search.toLowerCase()
+                const matchesSearch =
+                    service.title.toLowerCase().includes(searchText) ||
+                    service.client.toLowerCase().includes(searchText)
+
+                if (!matchesSearch) return false
+            }
+
+            if (appliedStatus.length > 0 && !appliedStatus.includes(service.status)) {
+                return false
+            }
+
+            return true
+        })
+        .sort((a, b) => {
+            if (!appliedOrderBy) return 0
+
+            switch (appliedOrderBy) {
+                case 'recent':
+                    return b.createdAt.getTime() - a.createdAt.getTime()
+
+                case 'old':
+                    return a.createdAt.getTime() - b.createdAt.getTime()
+
+                case 'highest':
+                    return b.value - a.value
+
+                case 'lowest':
+                    return a.value - b.value
+
+                default:
+                    return 0
+            }
+        })
 
     function ServiceItem({ item }: ServiceItemProps) {
         return (
@@ -96,15 +137,21 @@ export default function Home() {
 
                     <TouchableOpacity
                         activeOpacity={0.6}
-                        style={styles.filter}
+                        style={[
+                            styles.filter,
+                            { backgroundColor: isFilterActive ? colors.purple.base : colors.gray[100] }
+                        ]}
                         onPress={() => setShowModal(true)}
                     >
-                        <SlidersHorizontal size={20} color={colors.purple.base} />
+                        <SlidersHorizontal
+                            size={20}
+                            color={isFilterActive ? colors.gray[100] : colors.purple.base}
+                        />
                     </TouchableOpacity>
                 </View>
 
                 <FlatList
-                    data={servicesMock}
+                    data={filteredServices}
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={{ gap: 8 }}
                     ListFooterComponent={<View style={{ height: 300 }} />}
@@ -117,7 +164,21 @@ export default function Home() {
             <Filter
                 visible={showModal}
                 onClose={() => setShowModal(false)}
+                appliedOrderBy={appliedOrderBy}
+                appliedStatus={appliedStatus}
+                onApply={({ orderBy, status }) => {
+                    setAppliedOrderBy(orderBy)
+                    setAppliedStatus(status)
+
+                    setHasActiveFilter(
+                        status.length > 0 || orderBy !== null
+                    )
+
+                    setShowModal(false)
+                }}
             />
+
+
         </SafeAreaView >
     )
 }

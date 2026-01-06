@@ -4,7 +4,11 @@ import { PencilLine, Plus, Receipt } from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-export default function ServiceList() {
+type Props = {
+    onAddService: () => void
+}
+
+export default function ServiceList({ onAddService }: Props) {
 
     return (
         <View style={styles.container}>
@@ -65,6 +69,7 @@ export default function ServiceList() {
                 </View>
 
                 <Button
+                    onPress={onAddService}
                     variant='secondary'
                     icon={Plus} label='Adicionar serviço'
                     styleContainer={styles.button}

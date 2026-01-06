@@ -12,6 +12,7 @@ import Services from '../Details/components/Services';
 import Investment from './components/Investment';
 import ServiceList from './components/ServicesList';
 import StatusOrder from './components/StatusOrder';
+import ModalService from './components/ModalService';
 
 /* type NewOrderRouteParams = {
     id: string;
@@ -26,6 +27,8 @@ export default function NewOrder() {
 
     const [orderTitle, setOrderTitle] = useState<string>('');
     const [orderClient, setOrderClient] = useState<string>('');
+
+    const [showModal, setShowModal] = useState<boolean>(false);
 
     return (
         <SafeAreaView style={styles.container}>
@@ -65,7 +68,9 @@ export default function NewOrder() {
 
                     <StatusOrder />
 
-                    <ServiceList />
+                    <ServiceList
+                        onAddService={() => setShowModal(true)}
+                    />
 
                     <Investment />
                 </View>
@@ -76,6 +81,11 @@ export default function NewOrder() {
                 <Button label='Cancelar' variant='secondary' />
                 <Button icon={Check} label='Salvar' />
             </View>
+
+            <ModalService
+                visible={showModal}
+                onClose={() => setShowModal(false)}
+            />
         </SafeAreaView >
     )
 }

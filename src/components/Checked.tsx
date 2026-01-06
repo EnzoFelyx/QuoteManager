@@ -6,12 +6,11 @@ import { StyleSheet, Text, TouchableOpacity, TouchableOpacityProps, View } from 
 type Props = TouchableOpacityProps & {
     label: React.ReactNode
     type?: 'check' | 'radio'
-
+    checked?: boolean
+    onPress?: () => void
 }
 
-export function Checked({ label, type = 'check', ...rest }: Props) {
-
-    const [checked, setChecked] = useState(false)
+export function Checked({ label, checked, type = 'check', ...rest }: Props) {
 
     const activeColor = checked ? colors.purple.base : colors.gray.white
 
@@ -21,7 +20,6 @@ export function Checked({ label, type = 'check', ...rest }: Props) {
         <TouchableOpacity
             activeOpacity={0.4}
             style={styles.container}
-            onPress={() => setChecked(prev => !prev)}
             {...rest}
         >
             <View
