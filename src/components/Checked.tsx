@@ -18,7 +18,9 @@ export function Checked({ label, type = 'check', ...rest }: Props) {
     const borderColor = checked ? colors.purple.base : colors.gray[400]
 
     return (
-        <TouchableOpacity style={styles.container}
+        <TouchableOpacity
+            activeOpacity={0.4}
+            style={styles.container}
             onPress={() => setChecked(prev => !prev)}
             {...rest}
         >

@@ -1,6 +1,7 @@
 export type RootStackParamList = {
     home: undefined
     details: undefined | { id: string }
+    newOrder: undefined
 }
 
 declare global {

@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import Home from "@/app/Home";
 import Details from "@/app/Details";
+import NewOrder from "@/app/NewOrder";
 
 const Stack = createNativeStackNavigator()
 
@@ -13,6 +14,7 @@ export function StackRoutes() {
         >
             <Stack.Screen name="home" component={Home} />
             <Stack.Screen name="details" component={Details} />
+            <Stack.Screen name="newOrder" component={NewOrder} />
         </Stack.Navigator>
     )
 }

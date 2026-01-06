@@ -25,8 +25,8 @@ export const servicesMock: ServiceProps[] = [
         title: 'Desenvolvimento de aplicativo de loja online',
         client: 'Soluções Tecnológicas Beta',
         status: 'approved',
-        value: 2230000,
-        discount: 5 ,
+        value: 2680000,
+        discount: 5,
         services: [
             {
                 title: 'Frontend Mobile',
@@ -46,6 +46,18 @@ export const servicesMock: ServiceProps[] = [
                 value: 200000,
                 quantity: 1,
             },
+            {
+                title: 'Design de UI/UX',
+                description: 'Criação de telas e experiência do usuário',
+                value: 150000,
+                quantity: 1,
+            },
+            {
+                title: 'Testes e QA',
+                description: 'Testes funcionais e correção de bugs',
+                value: 300000,
+                quantity: 1,
+            },
         ],
         createdAt: new Date('2024-01-10'),
         updatedAt: new Date('2024-02-05'),
@@ -56,6 +68,7 @@ export const servicesMock: ServiceProps[] = [
         client: 'Marketing Wizards',
         status: 'draft',
         value: 400000,
+        discount: 3,
         services: [
             {
                 title: 'Planejamento estratégico',

@@ -1,0 +1,57 @@
+import { Button } from '@/components/Button';
+import { colors } from '@/styles/theme';
+import { Copy, Navigation, PencilLine, Trash } from 'lucide-react-native';
+import React from 'react';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+
+export default function Footer() {
+
+    return (
+        <View style={styles.container}>
+            <View style={styles.options}>
+                <TouchableOpacity activeOpacity={0.5} style={styles.icons}>
+                    <Trash color={colors.danger.base} size={24} />
+                </TouchableOpacity>
+
+                <TouchableOpacity activeOpacity={0.5} style={styles.icons}>
+                    <Copy color={colors.purple.base} size={22} />
+                </TouchableOpacity>
+
+                <TouchableOpacity activeOpacity={0.5} style={styles.icons}>
+                    <PencilLine color={colors.purple.base} size={24} />
+                </TouchableOpacity>
+            </View>
+            <Button icon={Navigation} label='Compartilhar' />
+        </View>
+    )
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '100%',
+        padding: 20,
+        paddingBottom: 30,
+        borderTopWidth: 1,
+        borderColor: colors.gray[200],
+        position: 'absolute',
+        backgroundColor: colors.gray.white,
+        bottom: 0,
+    },
+    options: {
+        flexDirection: 'row',
+        gap: 8
+    },
+    icons: {
+        backgroundColor: colors.gray[100],
+        borderWidth: 1,
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 30,
+        borderColor: colors.gray[300]
+    }
+
+})

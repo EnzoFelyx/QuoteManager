@@ -78,6 +78,7 @@ export default function Home() {
                 </View>
 
                 <Button
+                    onPress={() => navigation.navigate("newOrder")}
                     icon={Plus}
                     label='Novo'
                 />
