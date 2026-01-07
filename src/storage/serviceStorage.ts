@@ -1,0 +1,62 @@
+import AsyncStorage from "@react-native-async-storage/async-storage"
+import { ServiceProps, servicesMock } from "@/mock/services"
+
+export const STORAGE_KEYS = {
+    SERVICES: '@app:services',
+}
+
+async function seedService() {
+    const stored = await AsyncStorage.getItem(STORAGE_KEYS.SERVICES)
+    if (stored) {
+        console.log('Usando o stored')
+        return false
+    }
+    await AsyncStorage.setItem(
+        STORAGE_KEYS.SERVICES,
+        JSON.stringify(servicesMock)
+    )
+    console.log('Mock salvo no AsyncStorage')
+    return true
+}
+
+async function getService(): Promise<ServiceProps[]> {
+    try {
+        const storage = await AsyncStorage.getItem(STORAGE_KEYS.SERVICES)
+        return storage ? JSON.parse(storage) : []
+    } catch (error) {
+        throw new Error("SERVICES_GET: " + error)
+    }
+}
+
+async function saveService(services: ServiceProps[]): Promise<void> {
+    try {
+        await AsyncStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services))
+    } catch (error) {
+        throw new Error("SERVICES_SAVE" + error)
+    }
+}
+
+async function addService(newService: ServiceProps): Promise<ServiceProps[]> {
+    const services = await getService()
+    const updatedServices = [...services, newService]
+
+    await saveService(updatedServices)
+
+    return updatedServices
+}
+
+async function deleteService(id: string): Promise<void> {
+    const services = await getService()
+    const updatedServices = services.filter((service) => service.id !== id)
+
+    await saveService(updatedServices)
+}
+
+
+export const ServiceStorage = {
+    seedService,
+    getService,
+    saveService,
+    addService,
+    deleteService
+}

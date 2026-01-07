@@ -1,16 +1,18 @@
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
 import { Status, StatusVariant } from '@/components/Status';
-import { ServiceProps, servicesMock } from '@/mock/services';
+import { ServiceProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
-import { formatToBRL, maskMoney } from '@/utils/MaskMoney';
-import { useNavigation } from '@react-navigation/native';
+import { formatToBRL } from '@/utils/MaskMoney';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react-native';
-import React, { useState } from 'react';
-import { FlatList, Text, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Filter from './Filter';
 import { styles } from './styles';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { STORAGE_KEYS } from '@/storage/serviceStorage';
 
 type ServiceItemProps = {
     item: ServiceProps
@@ -22,6 +24,8 @@ export default function Home() {
 
     const navigation = useNavigation()
 
+    const [services, setServices] = useState<ServiceProps[]>([])
+    const [loading, setLoading] = useState(true)
 
     const [appliedOrderBy, setAppliedOrderBy] = useState<OrderBy>(null)
     const [appliedStatus, setAppliedStatus] = useState<StatusVariant[]>([])
@@ -33,7 +37,27 @@ export default function Home() {
 
     const isFilterActive = search.length > 0 || hasActiveFilter
 
-    const filteredServices = servicesMock
+    async function loadServices() {
+        try {
+            setLoading(true)
+            const data = await AsyncStorage.getItem(STORAGE_KEYS.SERVICES)
+            if (data) {
+                const parsed: ServiceProps[] = JSON.parse(data)
+                const formatted = parsed.map(service => ({
+                    ...service,
+                    createdAt: new Date(service.createdAt),
+                }))
+
+                setServices(formatted)
+                setLoading(false)
+            }
+        } catch (error) {
+            console.error('Erro ao carregar serviços:', error)
+        }
+    }
+
+
+    const filteredServices = services
         .filter(service => {
             if (search.trim()) {
                 const searchText = search.toLowerCase()
@@ -95,8 +119,28 @@ export default function Home() {
         )
     }
 
+    useEffect(() => {
+        loadServices()
+    }, [])
+
+    useFocusEffect(
+        useCallback(() => {
+            loadServices()
+        }, [])
+    )
+
+    if (loading) {
+        return (
+            <SafeAreaView style={styles.containerLoading}>
+                <ActivityIndicator size={'small'} color={colors.gray[400]} />
+            </SafeAreaView>
+        )
+    }
+
+
     return (
         <SafeAreaView style={styles.container}>
+
             <View style={{ padding: 20, gap: 16, justifyContent: 'space-between', flexDirection: 'row' }}>
                 <View>
                     <Text style={{
@@ -177,7 +221,6 @@ export default function Home() {
                     setShowModal(false)
                 }}
             />
-
 
         </SafeAreaView >
     )

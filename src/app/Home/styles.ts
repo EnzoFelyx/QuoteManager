@@ -7,6 +7,12 @@ export const styles = StyleSheet.create({
         backgroundColor: colors.gray.white,
         gap: 24
     },
+    containerLoading: {
+        flex: 1,
+        backgroundColor: colors.gray.white,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
     searchContainer: {
         paddingHorizontal: 16,
         height: 48,

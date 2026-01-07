@@ -1,7 +1,7 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { ChevronLeft, ReceiptText } from 'lucide-react-native';
 import React, { useRef } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
@@ -14,6 +14,8 @@ import Services from './components/Services';
 import { Status } from '@/components/Status';
 import { servicesMock } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
+import { ServiceStorage } from '@/storage/serviceStorage';
+import { styles } from './styles';
 
 type ProductRouteParams = {
     id: string;
@@ -30,8 +32,26 @@ export default function Details() {
 
     const serviceRef = useRef<View>(null)
 
+    function confirmRemove() {
+        if (service) {
+            Alert.alert("Excluir cotação", "Tem certeza que deseja excluir esta cotação?", [
+                { text: "Não", style: 'cancel' },
+                { text: "Sim", onPress: () => handleRemove(service.id) }
+            ])
+        }
+    }
 
-    async function save() {
+    async function handleRemove(id: string) {
+        try {
+            await ServiceStorage.deleteService(id)
+            navigation.goBack()
+        } catch (error) {
+            console.log(error)
+            Alert.alert("Remover", "Não foi possível remover.")
+        }
+    }
+
+    async function saveScreenShot() {
         try {
             const uri = await captureRef(serviceRef.current!, {
                 format: 'png',
@@ -51,6 +71,13 @@ export default function Details() {
         }
     }
 
+    if (!service) {
+        return (
+            <SafeAreaView style={styles.containerLoading}>
+                <ActivityIndicator size={'small'} color={colors.gray[400]} />
+            </SafeAreaView>
+        )
+    }
 
     return (
         <SafeAreaView style={styles.container}>
@@ -73,9 +100,7 @@ export default function Details() {
                 <View ref={serviceRef} collapsable={false} style={{ backgroundColor: colors.gray.white }}>
                     <View style={{ padding: 20 }}>
 
-                        {service &&
-                            <Info service={service} />
-                        }
+                        <Info service={service} />
 
                         <View style={styles.listContainer}>
                             <View style={styles.listHeader}>
@@ -97,63 +122,15 @@ export default function Details() {
                             </View>
                         </View>
 
-                        {service &&
-                            <Price service={service} />
-                        }
+                        <Price service={service} />
 
                     </View>
                 </View>
             </ScrollView>
-            <Footer onShare={save} />
+            <Footer
+                onRemove={() => confirmRemove()}
+                onShare={saveScreenShot}
+            />
         </SafeAreaView >
     )
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: colors.gray.white
-    },
-    headerContainer: {
-        padding: 20,
-        justifyContent: 'space-between',
-        flexDirection: 'row',
-        borderBottomWidth: 1,
-        borderColor: colors.gray[200]
-    },
-    goBack: {
-        flexDirection: 'row',
-        gap: 16
-    },
-    headerTitle: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
-    },
-    listContainer: {
-        marginTop: 20,
-        borderWidth: 1,
-        borderColor: colors.gray[200],
-        borderRadius: 10,
-        marginBottom: 8,
-    },
-    listHeader: {
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        flexDirection: 'row',
-        gap: 8,
-        borderBottomWidth: 1,
-        borderColor: colors.gray[200]
-    },
-    servicesContainer: {
-        paddingHorizontal: 20,
-        paddingVertical: 16,
-    },
-    serviceSubtitle: {
-        fontSize: 12,
-        lineHeight: 16,
-        fontFamily: fontFamily.regular,
-        color: colors.gray[500]
-    }
-})

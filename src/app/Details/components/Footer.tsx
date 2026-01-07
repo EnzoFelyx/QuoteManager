@@ -6,14 +6,19 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 type Props = {
     onShare: () => void
+    onRemove: () => void
 }
 
-export default function Footer({ onShare }: Props) {
+export default function Footer({ onRemove, onShare }: Props) {
 
     return (
         <View style={styles.container}>
             <View style={styles.options}>
-                <TouchableOpacity activeOpacity={0.5} style={styles.icons}>
+                <TouchableOpacity
+                    activeOpacity={0.5}
+                    style={styles.icons}
+                    onPress={onRemove}
+                >
                     <Trash color={colors.danger.base} size={24} />
                 </TouchableOpacity>
 
