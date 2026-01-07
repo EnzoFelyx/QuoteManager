@@ -5,6 +5,11 @@ export const STORAGE_KEYS = {
     SERVICES: '@app:services',
 }
 
+function generateId(): string {
+    return Math.random().toString(16).slice(2, 8)
+}
+
+
 async function seedService() {
     const stored = await AsyncStorage.getItem(STORAGE_KEYS.SERVICES)
     if (stored) {
@@ -52,11 +57,36 @@ async function deleteService(id: string): Promise<void> {
     await saveService(updatedServices)
 }
 
+async function duplicateService(id: string): Promise<ServiceProps> {
+
+    const services = await getService()
+    const targetService = services.find(service => service.id === id)
+
+    if (!targetService) {
+        throw new Error('Erro ao achar o serviço')
+    }
+
+    const now = new Date()
+
+    const duplicatedService: ServiceProps = {
+        ...targetService,
+        id: generateId(),
+        createdAt: now,
+        updatedAt: now,
+    }
+
+    const updatedServices = [...services, duplicatedService]
+
+    await saveService(updatedServices)
+
+    return duplicatedService
+}
 
 export const ServiceStorage = {
     seedService,
     getService,
     saveService,
     addService,
+    duplicateService,
     deleteService
 }

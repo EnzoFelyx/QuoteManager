@@ -5,11 +5,12 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 type Props = {
-    onShare: () => void
     onRemove: () => void
+    onDuplicate: () => void
+    onShare: () => void
 }
 
-export default function Footer({ onRemove, onShare }: Props) {
+export default function Footer({ onRemove, onDuplicate, onShare }: Props) {
 
     return (
         <View style={styles.container}>
@@ -22,7 +23,11 @@ export default function Footer({ onRemove, onShare }: Props) {
                     <Trash color={colors.danger.base} size={24} />
                 </TouchableOpacity>
 
-                <TouchableOpacity activeOpacity={0.5} style={styles.icons}>
+                <TouchableOpacity
+                    activeOpacity={0.5}
+                    style={styles.icons}
+                    onPress={onDuplicate}
+                >
                     <Copy color={colors.purple.base} size={22} />
                 </TouchableOpacity>
 

@@ -1,6 +1,6 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { ChevronLeft, ReceiptText } from 'lucide-react-native';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Sharing from 'expo-sharing';
@@ -12,7 +12,7 @@ import Price from './components/Price';
 import Services from './components/Services';
 
 import { Status } from '@/components/Status';
-import { servicesMock } from '@/mock/services';
+import { ServiceProps, servicesMock } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { ServiceStorage } from '@/storage/serviceStorage';
 import { styles } from './styles';
@@ -28,7 +28,11 @@ export default function Details() {
     const route = useRoute<RouteProps>()
     const navigation = useNavigation()
 
-    const service = servicesMock.find(item => item.id === route.params?.id)
+    const [service, setService] = useState<ServiceProps | null>(null)
+    const [loading, setLoading] = useState(true)
+
+
+    /* const service = servicesMock.find(item => item.id === route.params?.id) */
 
     const serviceRef = useRef<View>(null)
 
@@ -44,10 +48,22 @@ export default function Details() {
     async function handleRemove(id: string) {
         try {
             await ServiceStorage.deleteService(id)
-            navigation.goBack()
+            navigation.navigate('home', { refresh: true })
+            Alert.alert("Remover", "Cotação excluída com sucesso")
         } catch (error) {
             console.log(error)
             Alert.alert("Remover", "Não foi possível remover.")
+        }
+    }
+
+    async function handleDuplicate(id: string) {
+        try {
+            await ServiceStorage.duplicateService(id)
+            navigation.navigate('home', { refresh: true })
+            Alert.alert("Duplicar", "Cotação duplicada com sucesso")
+        } catch (error) {
+            console.log(error)
+            Alert.alert("Duplicar", "Não foi possível duplicar.")
         }
     }
 
@@ -71,7 +87,18 @@ export default function Details() {
         }
     }
 
-    if (!service) {
+
+    useEffect(() => {
+        async function loadService() {
+            const data = await ServiceStorage.getService()
+            const found = data.find(item => item.id === route.params.id)
+            setService(found ?? null)
+            setLoading(false)
+        }
+        loadService()
+    }, [route.params.id])
+
+    if (!service || loading) {
         return (
             <SafeAreaView style={styles.containerLoading}>
                 <ActivityIndicator size={'small'} color={colors.gray[400]} />
@@ -129,6 +156,7 @@ export default function Details() {
             </ScrollView>
             <Footer
                 onRemove={() => confirmRemove()}
+                onDuplicate={() => handleDuplicate(service.id)}
                 onShare={saveScreenShot}
             />
         </SafeAreaView >

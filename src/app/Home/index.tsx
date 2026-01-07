@@ -4,7 +4,7 @@ import { Status, StatusVariant } from '@/components/Status';
 import { ServiceProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
@@ -18,16 +18,23 @@ type ServiceItemProps = {
     item: ServiceProps
 }
 
+type ProductRouteParams = {
+    refresh: boolean;
+};
+
+type RouteProps = RouteProp<{ Home: ProductRouteParams }, "Home">;
+
 type OrderBy = | 'recent' | 'old' | 'highest' | 'lowest' | null
 
 export default function Home() {
 
     const navigation = useNavigation()
+    const route = useRoute<RouteProps>()
 
     const [services, setServices] = useState<ServiceProps[]>([])
     const [loading, setLoading] = useState(true)
 
-    const [appliedOrderBy, setAppliedOrderBy] = useState<OrderBy>(null)
+    const [appliedOrderBy, setAppliedOrderBy] = useState<OrderBy>('highest')
     const [appliedStatus, setAppliedStatus] = useState<StatusVariant[]>([])
 
     const [search, setSearch] = useState('');
@@ -55,7 +62,6 @@ export default function Home() {
             console.error('Erro ao carregar serviços:', error)
         }
     }
-
 
     const filteredServices = services
         .filter(service => {
@@ -123,11 +129,11 @@ export default function Home() {
         loadServices()
     }, [])
 
-    useFocusEffect(
-        useCallback(() => {
+    useEffect(() => {
+        if (route.params?.refresh) {
             loadServices()
-        }, [])
-    )
+        }
+    }, [route.params])
 
     if (loading) {
         return (
@@ -136,7 +142,6 @@ export default function Home() {
             </SafeAreaView>
         )
     }
-
 
     return (
         <SafeAreaView style={styles.container}>
@@ -213,11 +218,7 @@ export default function Home() {
                 onApply={({ orderBy, status }) => {
                     setAppliedOrderBy(orderBy)
                     setAppliedStatus(status)
-
-                    setHasActiveFilter(
-                        status.length > 0 || orderBy !== null
-                    )
-
+                    setHasActiveFilter(status.length > 0 || orderBy !== 'highest')
                     setShowModal(false)
                 }}
             />

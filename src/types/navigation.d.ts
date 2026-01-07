@@ -1,5 +1,5 @@
 export type RootStackParamList = {
-    home: undefined
+    home: undefined | { refresh: boolean }
     details: undefined | { id: string }
     newOrder: undefined
 }
