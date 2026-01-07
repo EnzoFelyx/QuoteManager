@@ -1,15 +1,19 @@
-import { Status } from '@/components/Status';
-import { servicesMock } from '@/mock/services';
-import { colors, fontFamily } from '@/styles/theme';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { ChevronLeft, ReceiptText } from 'lucide-react-native';
-import React from 'react';
+import React, { useRef } from 'react';
 import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as Sharing from 'expo-sharing';
+import { captureRef } from 'react-native-view-shot';
+
 import Footer from './components/Footer';
 import Info from './components/Info';
 import Price from './components/Price';
 import Services from './components/Services';
+
+import { Status } from '@/components/Status';
+import { servicesMock } from '@/mock/services';
+import { colors, fontFamily } from '@/styles/theme';
 
 type ProductRouteParams = {
     id: string;
@@ -24,14 +28,36 @@ export default function Details() {
 
     const service = servicesMock.find(item => item.id === route.params?.id)
 
+    const serviceRef = useRef<View>(null)
+
+
+    async function save() {
+        try {
+            const uri = await captureRef(serviceRef.current!, {
+                format: 'png',
+                quality: 1,
+                result: 'tmpfile',
+            })
+            if (!(await Sharing.isAvailableAsync())) {
+                console.log('Sharing não disponível')
+                return
+            }
+            await Sharing.shareAsync(uri, {
+                mimeType: 'image/png',
+                dialogTitle: 'Compartilhar orçamento',
+            })
+        } catch (error) {
+            console.log('Erro ao compartilhar:', error)
+        }
+    }
+
+
     return (
         <SafeAreaView style={styles.container}>
-
             <ScrollView
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={{paddingBottom: 100}}
-                >
-
+                contentContainerStyle={{ paddingBottom: 100 }}
+            >
                 <View style={styles.headerContainer}>
                     <View style={styles.goBack}>
                         <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
@@ -44,42 +70,41 @@ export default function Details() {
                     <Status variant={service?.status} />
                 </View>
 
-                <View style={{ padding: 20 }}>
+                <View ref={serviceRef} collapsable={false} style={{ backgroundColor: colors.gray.white }}>
+                    <View style={{ padding: 20 }}>
 
-                    {service &&
-                        <Info service={service} />
-                    }
+                        {service &&
+                            <Info service={service} />
+                        }
 
-                    <View style={styles.listContainer}>
-                        <View style={styles.listHeader}>
-                            <ReceiptText size={20} color={colors.purple.base} />
-                            <Text style={styles.serviceSubtitle}>
-                                Serviços inclusos
-                            </Text>
+                        <View style={styles.listContainer}>
+                            <View style={styles.listHeader}>
+                                <ReceiptText size={20} color={colors.purple.base} />
+                                <Text style={styles.serviceSubtitle}>
+                                    Serviços inclusos
+                                </Text>
+                            </View>
+                            <View style={styles.servicesContainer}>
+                                <FlatList
+                                    data={service?.services}
+                                    keyExtractor={(_, index) => String(index)}
+                                    renderItem={({ item }) => (
+                                        <Services item={item} />
+                                    )}
+                                    contentContainerStyle={{ gap: 20 }}
+                                    scrollEnabled={false}
+                                />
+                            </View>
                         </View>
-                        <View style={styles.servicesContainer}>
-                            <FlatList
-                                data={service?.services}
-                                keyExtractor={(_, index) => String(index)}
-                                renderItem={({ item }) => (
-                                    <Services item={item} />
-                                )}
-                                contentContainerStyle={{ gap: 20 }}
-                                scrollEnabled={false}
-                            />
-                        </View>
+
+                        {service &&
+                            <Price service={service} />
+                        }
+
                     </View>
-
-                    {service &&
-                        <Price service={service} />
-                    }
-
                 </View>
-
-
             </ScrollView>
-            <Footer />
-
+            <Footer onShare={save} />
         </SafeAreaView >
     )
 }

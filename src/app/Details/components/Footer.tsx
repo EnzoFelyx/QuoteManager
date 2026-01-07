@@ -4,7 +4,11 @@ import { Copy, Navigation, PencilLine, Trash } from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
-export default function Footer() {
+type Props = {
+    onShare: () => void
+}
+
+export default function Footer({ onShare }: Props) {
 
     return (
         <View style={styles.container}>
@@ -21,7 +25,7 @@ export default function Footer() {
                     <PencilLine color={colors.purple.base} size={24} />
                 </TouchableOpacity>
             </View>
-            <Button icon={Navigation} label='Compartilhar' />
+            <Button icon={Navigation} label='Compartilhar' onPress={onShare} />
         </View>
     )
 }
