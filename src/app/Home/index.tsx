@@ -2,17 +2,17 @@ import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
 import { Status, StatusVariant } from '@/components/Status';
 import { ServiceProps } from '@/mock/services';
+import { STORAGE_KEYS } from '@/storage/serviceStorage';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
-import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Filter from './Filter';
 import { styles } from './styles';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { STORAGE_KEYS } from '@/storage/serviceStorage';
 
 type ServiceItemProps = {
     item: ServiceProps

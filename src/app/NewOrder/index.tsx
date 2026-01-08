@@ -12,7 +12,7 @@ import Services from '../Details/components/Services';
 import Investment from './components/Investment';
 import ServiceList from './components/ServicesList';
 import StatusOrder from './components/StatusOrder';
-import ModalService from './components/ModalService';
+import ModalService, { ServiceFormData } from './components/ModalService';
 
 /* type NewOrderRouteParams = {
     id: string;
@@ -29,6 +29,11 @@ export default function NewOrder() {
     const [orderClient, setOrderClient] = useState<string>('');
 
     const [showModal, setShowModal] = useState<boolean>(false);
+    const [serviceList, setServicesList] = useState<ServiceFormData[]>([])
+
+    function handleAddService(service: ServiceFormData) {
+        setServicesList(prev => [...prev, service])
+    }
 
     return (
         <SafeAreaView style={styles.container}>
@@ -69,6 +74,7 @@ export default function NewOrder() {
                     <StatusOrder />
 
                     <ServiceList
+                        services={serviceList}
                         onAddService={() => setShowModal(true)}
                     />
 
@@ -85,6 +91,7 @@ export default function NewOrder() {
             <ModalService
                 visible={showModal}
                 onClose={() => setShowModal(false)}
+                onSubmitService={handleAddService}
             />
         </SafeAreaView >
     )

@@ -13,14 +13,12 @@ function generateId(): string {
 async function seedService() {
     const stored = await AsyncStorage.getItem(STORAGE_KEYS.SERVICES)
     if (stored) {
-        console.log('Usando o stored')
         return false
     }
     await AsyncStorage.setItem(
         STORAGE_KEYS.SERVICES,
         JSON.stringify(servicesMock)
     )
-    console.log('Mock salvo no AsyncStorage')
     return true
 }
 

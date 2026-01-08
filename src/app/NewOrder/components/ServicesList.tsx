@@ -1,14 +1,20 @@
 import { Button } from '@/components/Button';
+import { ServiceProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { PencilLine, Plus, Receipt } from 'lucide-react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ServiceFormData } from './ModalService';
+import { formatToBRL } from '@/utils/MaskMoney';
 
 type Props = {
+    services: ServiceFormData[]
     onAddService: () => void
+    onEditService?: (id: string) => void
+    onRemoveService?: (id: string) => void
 }
 
-export default function ServiceList({ onAddService }: Props) {
+export default function ServiceList({ services, onAddService }: Props) {
 
     return (
         <View style={styles.container}>
@@ -19,55 +25,32 @@ export default function ServiceList({ onAddService }: Props) {
             </View>
 
             <View style={styles.containerContent}>
-                <View style={styles.containerService}>
-
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.title} numberOfLines={1}>
-                            Design de interfaces
-                        </Text>
-                        <Text style={styles.description} numberOfLines={1}>
-                            Criação de wireframes e protótipos de alta fidelidade
-                        </Text>
-                    </View>
-
-                    <View style={styles.totalPrice}>
-                        <View style={styles.price}>
-                            <Text
-                                style={styles.brlFormart}>R$</Text>
-                            <Text style={styles.valueText}>3.847,50</Text>
+                {services.map((service) => (
+                    <View key={service.id} style={styles.containerService}>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.title} numberOfLines={1}>
+                                {service.serviceName}
+                            </Text>
+                            <Text style={styles.description} numberOfLines={1}>
+                                {service.serviceDescription}
+                            </Text>
                         </View>
-                        <Text style={styles.quantity}>Qt: 1</Text>
-                    </View>
 
-                    <TouchableOpacity style={styles.icon}>
-                        <PencilLine size={20} color={colors.purple.base} />
-                    </TouchableOpacity>
-
-                </View>
-
-                <View style={styles.containerService}>
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.title} numberOfLines={1}>
-                            Design de interfaces
-                        </Text>
-                        <Text style={styles.description} numberOfLines={1}>
-                            Criação de wireframes e protótipos de alta fidelidade
-                        </Text>
-                    </View>
-
-                    <View style={styles.totalPrice}>
-                        <View style={styles.price}>
-                            <Text style={styles.brlFormart}>R$</Text>
-                            <Text style={styles.valueText}>3.847,50</Text>
+                        <View style={styles.totalPrice}>
+                            <View style={styles.price}>
+                                <Text
+                                    style={styles.brlFormart}>R$</Text>
+                                <Text style={styles.valueText}>{formatToBRL(service.priceInCents)}</Text>
+                            </View>
+                            <Text style={styles.quantity}>Qt: {service.quantity}</Text>
                         </View>
-                        <Text style={styles.quantity}>Qt: 1</Text>
+
+                        <TouchableOpacity style={styles.icon}>
+                            <PencilLine size={20} color={colors.purple.base} />
+                        </TouchableOpacity>
+
                     </View>
-
-                    <TouchableOpacity style={styles.icon}>
-                        <PencilLine size={20} color={colors.purple.base} />
-                    </TouchableOpacity>
-                </View>
-
+                ))}
                 <Button
                     onPress={onAddService}
                     variant='secondary'
