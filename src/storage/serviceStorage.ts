@@ -48,6 +48,21 @@ async function addService(newService: ServiceProps): Promise<ServiceProps[]> {
     return updatedServices
 }
 
+async function updateService(updated: ServiceProps): Promise<void> {
+    const data = await getService();
+
+    const newData = data.map(item =>
+        item.id === updated.id
+            ? { ...updated, updatedAt: new Date() }
+            : item
+    );
+    await AsyncStorage.setItem(
+        STORAGE_KEYS.SERVICES,
+        JSON.stringify(newData)
+    );
+}
+
+
 async function deleteService(id: string): Promise<void> {
     const services = await getService()
     const updatedServices = services.filter((service) => service.id !== id)
@@ -85,6 +100,7 @@ export const ServiceStorage = {
     getService,
     saveService,
     addService,
+    updateService,
     duplicateService,
     deleteService
 }

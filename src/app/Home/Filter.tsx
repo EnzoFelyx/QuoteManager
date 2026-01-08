@@ -17,8 +17,21 @@ type Props = {
     }) => void
 }
 
-
 type OrderBy = | 'recent' | 'old' | 'highest' | 'lowest' | null
+
+const STATUS_OPTIONS: StatusVariant[] = [
+    'draft',
+    'sent',
+    'approved',
+    'declined',
+];
+
+const ORDER_OPTIONS: { value: Exclude<OrderBy, null>; label: string }[] = [
+    { value: 'highest', label: 'Maior valor' },
+    { value: 'lowest', label: 'Menor valor' },
+    { value: 'recent', label: 'Mais recente' },
+    { value: 'old', label: 'Mais antigo' },
+];
 
 export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus, onApply }: Props) {
 
@@ -36,7 +49,12 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                 : [...prev, status]
         )
     }
-    
+
+    function handleReset() {
+        setTempStatus([]);
+        setTempOrderBy('highest');
+    }
+
     useEffect(() => {
         if (visible) {
             setTempOrderBy(appliedOrderBy)
@@ -66,62 +84,28 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                         <View style={{ gap: 16 }}>
                             <Text style={styles.subtitle}>Status</Text>
                             <View style={{ gap: 12 }}>
-                                <Checked
-                                    checked={tempStatus.includes('draft')}
-                                    onPress={() => handleToggleStatus('draft')}
-                                    label={<Status variant="draft" />}
-                                />
-
-                                <Checked
-                                    checked={tempStatus.includes('sent')}
-                                    onPress={() => handleToggleStatus('sent')}
-                                    label={<Status variant="sent" />}
-                                />
-
-                                <Checked
-                                    checked={tempStatus.includes('approved')}
-                                    onPress={() => handleToggleStatus('approved')}
-                                    label={<Status variant="approved" />}
-                                />
-
-                                <Checked
-                                    checked={tempStatus.includes('declined')}
-                                    onPress={() => handleToggleStatus('declined')}
-                                    label={<Status variant="declined" />}
-                                />
+                                {STATUS_OPTIONS.map(status => (
+                                    <Checked
+                                        key={status}
+                                        checked={tempStatus.includes(status)}
+                                        onPress={() => handleToggleStatus(status)}
+                                        label={<Status variant={status} />}
+                                    />
+                                ))}
                             </View>
 
                         </View>
                         <View style={{ gap: 12 }}>
                             <Text style={styles.subtitle}>Ordenação</Text>
-                            <Checked
-                                type="radio"
-                                checked={tempOrderBy === 'recent'}
-                                onPress={() => handleToggleOrder('recent')}
-                                label={<Text style={styles.text}>Mais recente</Text>}
-                            />
-
-                            <Checked
-                                type="radio"
-                                checked={tempOrderBy === 'old'}
-                                onPress={() => handleToggleOrder('old')}
-                                label={<Text style={styles.text}>Mais antigo</Text>}
-                            />
-
-                            <Checked
-                                type="radio"
-                                checked={tempOrderBy === 'highest'}
-                                onPress={() => handleToggleOrder('highest')}
-                                label={<Text style={styles.text}>Maior valor</Text>}
-                            />
-
-                            <Checked
-                                type="radio"
-                                checked={tempOrderBy === 'lowest'}
-                                onPress={() => handleToggleOrder('lowest')}
-                                label={<Text style={styles.text}>Menor valor</Text>}
-                            />
-
+                            {ORDER_OPTIONS.map(option => (
+                                <Checked
+                                    key={option.value}
+                                    type="radio"
+                                    checked={tempOrderBy === option.value}
+                                    onPress={() => handleToggleOrder(option.value)}
+                                    label={<Text style={styles.text}>{option.label}</Text>}
+                                />
+                            ))}
                         </View>
                     </View>
 
@@ -129,10 +113,7 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                         <Button
                             variant="secondary"
                             label="Resetar filtros"
-                            onPress={() => {
-                                setTempStatus([])
-                                setTempOrderBy(null)
-                            }}
+                            onPress={handleReset}
                         />
                         <Button
                             icon={Check}

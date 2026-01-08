@@ -31,9 +31,6 @@ export default function Details() {
     const [service, setService] = useState<ServiceProps | null>(null)
     const [loading, setLoading] = useState(true)
 
-
-    /* const service = servicesMock.find(item => item.id === route.params?.id) */
-
     const serviceRef = useRef<View>(null)
 
     function confirmRemove() {
@@ -86,7 +83,6 @@ export default function Details() {
             console.log('Erro ao compartilhar:', error)
         }
     }
-
 
     useEffect(() => {
         async function loadService() {
@@ -157,6 +153,7 @@ export default function Details() {
             <Footer
                 onRemove={() => confirmRemove()}
                 onDuplicate={() => handleDuplicate(service.id)}
+                onEdit={() => navigation.navigate("newOrder", { id: service.id, action: 'edit' })}
                 onShare={saveScreenShot}
             />
         </SafeAreaView >

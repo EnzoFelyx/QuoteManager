@@ -11,10 +11,11 @@ type Props = {
     discount: number;
     onChangeDiscount: (value: number) => void;
     onTotalChange: (value: number) => void;
+    onFocusDiscount?: () => void;
 };
 
 
-export default function Investment({ services, discount, onChangeDiscount, onTotalChange, }: Props) {
+export default function Investment({ services, discount, onChangeDiscount, onTotalChange, onFocusDiscount }: Props) {
 
     const discountValue = discount || 0;
 
@@ -66,6 +67,7 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
                                     onChangeDiscount(value);
                                 }}
                                 percent
+                                onFocus={onFocusDiscount}
                                 style={styles.inputDiscount}
                                 styleContainer={{ height: 40, maxWidth: 80 }}
                             />

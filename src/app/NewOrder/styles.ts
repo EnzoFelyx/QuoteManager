@@ -6,6 +6,12 @@ export const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: colors.gray.white
     },
+    containerLoading: {
+        flex: 1,
+        backgroundColor: colors.gray.white,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
     headerContainer: {
         padding: 20,
         justifyContent: 'space-between',
@@ -67,6 +73,6 @@ export const styles = StyleSheet.create({
         borderTopWidth: 1,
         borderColor: colors.gray[200],
         backgroundColor: colors.gray.white,
-        bottom: 10,
+        bottom: 0,
     }
 })

@@ -102,14 +102,14 @@ export const servicesMock: ServiceProps[] = [
         value: 350000,
         services: [
             {
-                id: 'c9a812',
+                id: 'c923a812',
                 serviceName: 'SEO On-page',
                 serviceDescription: 'Otimização de conteúdo',
                 priceInCents: 150000,
                 quantity: 1,
             },
             {
-                id: 'c9a812',
+                id: 'c9a121812',
                 serviceName: 'SEO Técnico',
                 serviceDescription: 'Performance e indexação',
                 priceInCents: 200000,

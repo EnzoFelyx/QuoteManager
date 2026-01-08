@@ -21,14 +21,7 @@ const MAX_QUANTITY = 9
 
 export default function ModalService({ visible, onClose, onSubmitService, editingService, onDeleteService }: Props) {
 
-    const {
-        control,
-        handleSubmit,
-        setValue,
-        watch,
-        reset,
-        formState: { errors }
-    } = useForm<ServiceOrderProps>({
+    const { control, handleSubmit, setValue, watch, reset, formState: { errors } } = useForm<ServiceOrderProps>({
         mode: 'onChange',
         defaultValues: {
             serviceName: '',
@@ -58,6 +51,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
             { shouldValidate: true }
         )
     }
+
     function handleChangeMoney(text: string) {
         const onlyNumbers = text.replace(/\D/g, '')
         const value = Number(onlyNumbers)

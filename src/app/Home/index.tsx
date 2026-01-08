@@ -44,6 +44,8 @@ export default function Home() {
 
     const isFilterActive = search.length > 0 || hasActiveFilter
 
+    const draftCount = services.filter(service => service.status === 'draft').length;
+
     async function loadServices() {
         try {
             setLoading(true)
@@ -163,12 +165,12 @@ export default function Home() {
                         lineHeight: 20,
                         color: colors.gray[500]
                     }}>
-                        Você tem 1 item em rascunho
+                        Você tem {draftCount} {draftCount === 1 ? 'item' : 'itens'} em rascunho
                     </Text>
                 </View>
 
                 <Button
-                    onPress={() => navigation.navigate("newOrder")}
+                    onPress={() => navigation.navigate("newOrder", { action: 'create' })}
                     icon={Plus}
                     label='Novo'
                 />
