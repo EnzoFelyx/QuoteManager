@@ -1,30 +1,40 @@
 import { Input } from '@/components/Input';
+import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
 import { CreditCard } from 'lucide-react-native';
-import React, { useState } from 'react';
-import { KeyboardAvoidingView, StyleSheet, Text, View } from 'react-native';
-import { ServiceFormData } from './ModalService';
+import React, { useEffect } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 type Props = {
-    services: ServiceFormData[]
-}
+    services: ServiceOrderProps[];
+    discount: number;
+    onChangeDiscount: (value: number) => void;
+    onTotalChange: (value: number) => void;
+};
 
-export default function Investment({ services }: Props) {
-    console.log(services)
-    const [discount, setDiscount] = useState<string>('0');
 
-    const discountValue = Number(discount) || 0;
+export default function Investment({ services, discount, onChangeDiscount, onTotalChange, }: Props) {
+
+    const discountValue = discount || 0;
 
     const totalItems = services.reduce((acc, service) => acc + service.quantity, 0)
-
-    const totalPriceCents = services.reduce((acc, service) => acc + service.priceInCents * service.quantity, 0)
 
     function calcDiscount(totalPrice: number, priceOff: number): number {
         const validDiscount = Math.min(Math.max(priceOff, 0), 100);
         const discountAmount = totalPrice * (validDiscount / 100);
         return Math.round(discountAmount);
     }
+
+    const totalPriceCents = services.reduce(
+        (acc, s) => acc + s.priceInCents * s.quantity,
+        0
+    );
+
+    useEffect(() => {
+        onTotalChange(Math.max(0, totalPriceCents));
+    }, [totalPriceCents]);
+
 
 
     return (
@@ -48,18 +58,17 @@ export default function Investment({ services }: Props) {
                         <Text>Desconto</Text>
                         <View style={{ flexDirection: 'row' }}>
                             <Input
-                                value={discount}
-                                onChangeText={text => {
-                                    const num = Math.max(0, Math.min(100, Number(text) || 0));
-                                    setDiscount(num.toString());
-                                }}
-                                keyboardType='number-pad'
-                                percent
+                                value={String(discount)}
+                                keyboardType="number-pad"
                                 maxLength={2}
+                                onChangeText={text => {
+                                    const value = Math.max(0, Math.min(100, Number(text) || 0));
+                                    onChangeDiscount(value);
+                                }}
+                                percent
                                 style={styles.inputDiscount}
                                 styleContainer={{ height: 40, maxWidth: 80 }}
                             />
-
                         </View>
                     </View>
                     {discountValue > 0 && services.length > 0 && (

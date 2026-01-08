@@ -1,11 +1,18 @@
 import { Checked } from '@/components/Checked';
-import { Status } from '@/components/Status';
+import { Status, StatusVariant } from '@/components/Status';
 import { colors, fontFamily } from '@/styles/theme';
 import { Tag } from 'lucide-react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-export default function StatusOrder() {
+type Props = {
+    value: StatusVariant;
+    onChange: (value: StatusVariant) => void;
+};
+
+export default function StatusOrder({ value, onChange }: Props) {
+
+    const [status, setStatus] = useState<StatusVariant>('draft');
 
     return (
         <View style={styles.container}>
@@ -14,35 +21,22 @@ export default function StatusOrder() {
                 <Text style={styles.infoTitle}>Status</Text>
             </View>
             <View style={styles.statusGrid}>
-                <View style={styles.statusItem}>
-                    <Checked
-                        type='radio'
-                        label={<Status variant='draft' />}
-                    />
-                </View>
 
-                <View style={styles.statusItem}>
-                    <Checked
-                        type='radio'
-                        label={<Status variant='approved' />}
-                    />
-                </View>
-
-                <View style={styles.statusItem}>
-                    <Checked
-                        type='radio'
-                        label={<Status variant='sent' />}
-                    />
-                </View>
-
-                <View style={styles.statusItem}>
-                    <Checked
-                        type='radio'
-                        label={<Status variant='declined' />}
-                    />
-                </View>
+                {(['draft', 'approved', 'sent', 'declined'] as StatusVariant[]).map(item => (
+                    <View
+                        style={styles.statusItem}
+                        key={item}
+                    >
+                        <Checked
+                            type="radio"
+                            checked={value === item}
+                            onPress={() => onChange(item)}
+                            label={<Status variant={item} />}
+                        />
+                    </View>
+                ))}
             </View>
-        </View>
+        </View >
     )
 }
 

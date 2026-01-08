@@ -1,18 +1,19 @@
 import { Button } from '@/components/Button';
-import { Checked } from '@/components/Checked';
 import { Input } from '@/components/Input';
-import { Status } from '@/components/Status';
-import { colors, fontFamily } from '@/styles/theme';
+import { ServiceOrderProps, ServiceProps } from '@/mock/services';
+import { generateId, ServiceStorage } from '@/storage/serviceStorage';
+import { colors } from '@/styles/theme';
 import { useNavigation } from '@react-navigation/native';
-import { Check, ChevronLeft, CreditCard, PencilLine, Plus, Receipt, Store, Tag } from 'lucide-react-native';
+import { Check, ChevronLeft, Store } from 'lucide-react-native';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Controller, useForm } from 'react-hook-form';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Services from '../Details/components/Services';
 import Investment from './components/Investment';
+import ModalService from './components/ModalService';
 import ServiceList from './components/ServicesList';
 import StatusOrder from './components/StatusOrder';
-import ModalService, { ServiceFormData } from './components/ModalService';
+import { styles } from './styles';
 
 /* type NewOrderRouteParams = {
     id: string;
@@ -25,31 +26,69 @@ export default function NewOrder() {
 
     const navigation = useNavigation()
 
-    const [orderTitle, setOrderTitle] = useState<string>('');
-    const [orderClient, setOrderClient] = useState<string>('');
+    const now = new Date()
 
-    const [showModal, setShowModal] = useState<boolean>(false);
-    const [serviceList, setServicesList] = useState<ServiceFormData[]>([])
+    const {
+        control,
+        handleSubmit,
+        setValue,
+        watch,
+        formState: { errors },
+    } = useForm<ServiceProps>({
+        defaultValues: {
+            id: generateId(),
+            title: '',
+            client: '',
+            status: 'draft',
+            value: 0,
+            discount: 0,
+            services: [],
+            createdAt: now,
+            updatedAt: now,
+        },
+    });
 
-    const [editingService, setEditingService] = useState<ServiceFormData | null>(null)
+    const services = watch('services');
 
-    function handleAddService(service: ServiceFormData) {
-        setServicesList(prev => [...prev, service])
+    async function handleAddOrder(order: ServiceProps) {
+        try {
+            await ServiceStorage.addService(order)
+            navigation.navigate('home', { refresh: true })
+            Alert.alert('Sucesso', 'Cotação criada com sucesso')
+        } catch (error) {
+            console.error(error)
+            Alert.alert('Erro', 'Não foi possível criar a cotação')
+        }
     }
 
-    function handleUpdateService(service: ServiceFormData) {
-        setServicesList(prev =>
-            prev.map(item =>
-                item.id === service.id ? service : item
-            )
-        )
+    function onSubmit(data: ServiceProps) {
+        handleAddOrder(data)
+    }
+
+    const [showModal, setShowModal] = useState<boolean>(false);
+    const [editingService, setEditingService] = useState<ServiceOrderProps | null>(null)
+
+    function handleAddService(service: ServiceOrderProps) {
+        const current = watch('services') ?? [];
+        setValue('services', [...current, service]);
+    }
+
+    function handleUpdateService(service: ServiceOrderProps) {
+        const current = watch('services') ?? [];
+        setValue(
+            'services',
+            current.map(item => item.id === service.id ? service : item)
+        );
     }
 
     function handleDeleteService(serviceId: string) {
-        setServicesList(prev => prev.filter(item => item.id !== serviceId))
-        setEditingService(null)
-        setShowModal(false)
+        const current = watch('services') ?? [];
+        setValue(
+            'services',
+            current.filter(item => item.id !== serviceId)
+        );
     }
+
 
     return (
         <SafeAreaView style={styles.container}>
@@ -78,23 +117,71 @@ export default function NewOrder() {
                                 <Text style={styles.infoTitle}>Informações gerais</Text>
                             </View>
                             <View style={styles.input}>
-                                <Input
-                                    value={orderTitle}
-                                    placeholder='Título'
-                                    onChangeText={setOrderTitle}
-                                />
-                                <Input
-                                    value={orderClient}
-                                    placeholder='Cliente'
-                                    onChangeText={setOrderClient}
-                                />
+
+                                <View>
+                                    <Controller
+                                        control={control}
+                                        name="title"
+                                        rules={{
+                                            required: 'Título é obrigatório',
+                                            maxLength: { value: 50, message: 'Máximo 50 caracteres' }
+                                        }}
+                                        render={({ field: { onChange, onBlur, value } }) => (
+                                            <Input
+                                                value={value}
+                                                onChangeText={onChange}
+                                                onBlur={onBlur}
+                                                maxLength={50}
+                                                placeholder="Título"
+                                            />
+                                        )}
+                                    />
+                                    {errors.title && (
+                                        <View style={{ paddingLeft: 16, }}>
+                                            <Text style={{ color: colors.danger.base }}>
+                                                {errors.title.message}
+                                            </Text>
+                                        </View>
+                                    )}
+                                </View>
+
+                                <View>
+                                    <Controller
+                                        control={control}
+                                        name="client"
+                                        rules={{
+                                            required: 'Cliente é obrigatório',
+                                            maxLength: { value: 50, message: 'Máximo 50 caracteres' }
+                                        }}
+                                        render={({ field: { onChange, onBlur, value } }) => (
+                                            <Input
+                                                value={value}
+                                                onChangeText={onChange}
+                                                maxLength={50}
+                                                onBlur={onBlur}
+                                                placeholder="Cliente"
+                                            />
+                                        )}
+                                    />
+                                    {errors.client && (
+                                        <View style={{ paddingLeft: 16, }}>
+                                            <Text style={{ color: colors.danger.base }}>
+                                                {errors.client.message}
+                                            </Text>
+                                        </View>
+                                    )}
+                                </View>
+
                             </View>
                         </View>
 
-                        <StatusOrder />
+                        <StatusOrder
+                            value={watch('status')}
+                            onChange={value => setValue('status', value)}
+                        />
 
                         <ServiceList
-                            services={serviceList}
+                            services={services}
                             onAddService={() => setShowModal(true)}
                             onEditService={(service) => {
                                 setEditingService(service)
@@ -103,7 +190,10 @@ export default function NewOrder() {
                         />
 
                         <Investment
-                            services={serviceList}
+                            services={services}
+                            discount={watch('discount') ?? 0}
+                            onChangeDiscount={value => setValue('discount', value)}
+                            onTotalChange={value => setValue('value', value)}
                         />
                     </View>
 
@@ -115,7 +205,7 @@ export default function NewOrder() {
                         setShowModal(false)
                         setEditingService(null)
                     }}
-                    onSubmitService={(serviceData: ServiceFormData) => {
+                    onSubmitService={(serviceData: ServiceOrderProps) => {
                         if (editingService) {
                             handleUpdateService(serviceData)
                         } else {
@@ -127,79 +217,17 @@ export default function NewOrder() {
                 />
             </KeyboardAvoidingView>
             <View style={styles.footer}>
-                <Button label='Cancelar' variant='secondary' />
-                <Button icon={Check} label='Salvar' />
+                <Button
+                    label='Cancelar'
+                    variant='secondary'
+                    onPress={() => navigation.goBack()}
+                />
+                <Button
+                    icon={Check}
+                    label="Salvar"
+                    onPress={handleSubmit(onSubmit)}
+                />
             </View>
         </SafeAreaView >
     )
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: colors.gray.white
-    },
-    headerContainer: {
-        padding: 20,
-        justifyContent: 'space-between',
-        flexDirection: 'row',
-        borderBottomWidth: 1,
-        borderColor: colors.gray[200]
-    },
-    goBack: {
-        flexDirection: 'row',
-        gap: 16
-    },
-    containerInfo: {
-        borderWidth: 1,
-        borderColor: colors.gray[200],
-        borderRadius: 10
-    },
-    headerTitle: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
-    },
-    containerContent: {
-        padding: 20,
-        gap: 20
-    },
-    infoContainer: {
-        borderWidth: 1,
-        borderColor: colors.gray[200],
-        borderRadius: 10,
-    },
-    infoHeader: {
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        gap: 8,
-        flexDirection: 'row',
-        alignItems: 'center',
-        borderBottomWidth: 1,
-        borderColor: colors.gray[200]
-    },
-    infoTitle: {
-        fontFamily: fontFamily.regular,
-        color: colors.gray[500],
-        fontSize: 12,
-        lineHeight: 16
-    },
-    input: {
-        padding: 16,
-        gap: 12
-    },
-    footer: {
-        position: 'absolute',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: 12,
-        width: '100%',
-        padding: 20,
-        paddingBottom: 30,
-        borderTopWidth: 1,
-        borderColor: colors.gray[200],
-        backgroundColor: colors.gray.white,
-        bottom: 10,
-    }
-})

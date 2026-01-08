@@ -5,7 +5,7 @@ export const STORAGE_KEYS = {
     SERVICES: '@app:services',
 }
 
-function generateId(): string {
+export function generateId(): string {
     return Math.random().toString(16).slice(2, 8)
 }
 

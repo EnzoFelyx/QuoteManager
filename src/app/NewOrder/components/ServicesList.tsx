@@ -1,16 +1,15 @@
 import { Button } from '@/components/Button';
-import { ServiceProps } from '@/mock/services';
+import { ServiceOrderProps, ServiceProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { PencilLine, Plus, Receipt } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ServiceFormData } from './ModalService';
 import { formatToBRL } from '@/utils/MaskMoney';
 
 type Props = {
-    services: ServiceFormData[]
+    services: ServiceOrderProps[]
     onAddService: () => void
-    onEditService: (service: ServiceFormData) => void
+    onEditService: (service: ServiceOrderProps) => void
     onRemoveService?: (id: string) => void
 }
 

@@ -1,9 +1,10 @@
 import { StatusVariant } from '@/components/Status'
 
-export type ServiceOrder = {
-    title: string
-    description: string
-    value: number
+export type ServiceOrderProps = {
+    id: string
+    serviceName: string
+    serviceDescription: string
+    priceInCents: number
     quantity: number
 }
 
@@ -14,7 +15,7 @@ export type ServiceProps = {
     status: StatusVariant
     value: number
     discount?: number
-    services: ServiceOrder[]
+    services: ServiceOrderProps[]
     createdAt: Date
     updatedAt: Date
 }
@@ -29,33 +30,38 @@ export const servicesMock: ServiceProps[] = [
         discount: 5,
         services: [
             {
-                title: 'Frontend Mobile',
-                description: 'Desenvolvimento do app em React Native',
-                value: 1200000,
+                id: 'a1f9c3',
+                serviceName: 'Frontend Mobile',
+                serviceDescription: 'Desenvolvimento do app em React Native',
+                priceInCents: 1200000,
                 quantity: 1,
             },
             {
-                title: 'Backend',
-                description: 'API e regras de negócio',
-                value: 830000,
+                id: 'a121f9c3',
+                serviceName: 'Backend',
+                serviceDescription: 'API e regras de negócio',
+                priceInCents: 830000,
                 quantity: 1,
             },
             {
-                title: 'Publicação',
-                description: 'Deploy nas lojas',
-                value: 200000,
+                id: 'a4341f9c3',
+                serviceName: 'Publicação',
+                serviceDescription: 'Deploy nas lojas',
+                priceInCents: 200000,
                 quantity: 1,
             },
             {
-                title: 'Design de UI/UX',
-                description: 'Criação de telas e experiência do usuário',
-                value: 150000,
+                id: 'a14525f9c3',
+                serviceName: 'Design de UI/UX',
+                serviceDescription: 'Criação de telas e experiência do usuário',
+                priceInCents: 150000,
                 quantity: 1,
             },
             {
-                title: 'Testes e QA',
-                description: 'Testes funcionais e correção de bugs',
-                value: 300000,
+                id: 'a1frwer9c3',
+                serviceName: 'Testes e QA',
+                serviceDescription: 'Testes funcionais e correção de bugs',
+                priceInCents: 300000,
                 quantity: 1,
             },
         ],
@@ -71,15 +77,17 @@ export const servicesMock: ServiceProps[] = [
         discount: 3,
         services: [
             {
-                title: 'Planejamento estratégico',
-                description: 'Análise de mercado e concorrência',
-                value: 200000,
+                id: 'b7d4e3232',
+                serviceName: 'Planejamento estratégico',
+                serviceDescription: 'Análise de mercado e concorrência',
+                priceInCents: 200000,
                 quantity: 1,
             },
             {
-                title: 'Gestão de campanhas',
-                description: 'Google Ads e Meta Ads',
-                value: 100000,
+                id: 'b7d4313e2',
+                serviceName: 'Gestão de campanhas',
+                serviceDescription: 'Google Ads e Meta Ads',
+                priceInCents: 100000,
                 quantity: 2,
             },
         ],
@@ -94,15 +102,17 @@ export const servicesMock: ServiceProps[] = [
         value: 350000,
         services: [
             {
-                title: 'SEO On-page',
-                description: 'Otimização de conteúdo',
-                value: 150000,
+                id: 'c9a812',
+                serviceName: 'SEO On-page',
+                serviceDescription: 'Otimização de conteúdo',
+                priceInCents: 150000,
                 quantity: 1,
             },
             {
-                title: 'SEO Técnico',
-                description: 'Performance e indexação',
-                value: 200000,
+                id: 'c9a812',
+                serviceName: 'SEO Técnico',
+                serviceDescription: 'Performance e indexação',
+                priceInCents: 200000,
                 quantity: 1,
             },
         ],
@@ -117,9 +127,10 @@ export const servicesMock: ServiceProps[] = [
         value: 250000,
         services: [
             {
-                title: 'Artigos para blog',
-                description: 'Conteúdo otimizado para SEO',
-                value: 50000,
+                id: 'd3f1231236b1',
+                serviceName: 'Artigos para blog',
+                serviceDescription: 'Conteúdo otimizado para SEO',
+                priceInCents: 50000,
                 quantity: 5,
             },
         ],
@@ -134,15 +145,17 @@ export const servicesMock: ServiceProps[] = [
         value: 180000,
         services: [
             {
-                title: 'Planejamento mensal',
-                description: 'Calendário editorial',
-                value: 80000,
+                id: 'e8c232421',
+                serviceName: 'Planejamento mensal',
+                serviceDescription: 'Calendário editorial',
+                priceInCents: 80000,
                 quantity: 1,
             },
             {
-                title: 'Criação de posts',
-                description: 'Design + copy',
-                value: 25000,
+                id: 'e8cfd421',
+                serviceName: 'Criação de posts',
+                serviceDescription: 'Design + copy',
+                priceInCents: 25000,
                 quantity: 4,
             },
         ],

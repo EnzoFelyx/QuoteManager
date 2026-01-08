@@ -1,11 +1,11 @@
-import { ServiceOrder } from '@/mock/services';
+import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 type Props = {
-    item: ServiceOrder
+    item: ServiceOrderProps
 }
 
 export default function Services({ item }: Props) {
@@ -13,14 +13,14 @@ export default function Services({ item }: Props) {
     return (
         <View style={styles.container}>
             <View style={{ flex: 1 }}>
-                <Text style={styles.title}>{item.title}</Text>
-                <Text style={styles.description}>{item.description}</Text>
+                <Text style={styles.title}>{item.serviceName}</Text>
+                <Text style={styles.description}>{item.serviceDescription}</Text>
             </View>
             <View style={styles.totalPrice}>
                 <View style={styles.price}>
                     <Text
                         style={styles.brlFormart}>R$</Text>
-                    <Text style={styles.valueText}>{formatToBRL(item.value)}</Text>
+                    <Text style={styles.valueText}>{formatToBRL(item.priceInCents)}</Text>
                 </View>
                 <Text style={styles.quantity}>Qt: {item.quantity}</Text>
             </View>

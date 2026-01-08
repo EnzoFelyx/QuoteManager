@@ -1,5 +1,6 @@
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
+import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
 import { Check, Minus, Plus, Trash, X } from 'lucide-react-native';
@@ -10,17 +11,9 @@ import { Keyboard, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react
 type Props = {
     visible: boolean
     onClose: () => void
-    onSubmitService: (data: ServiceFormData) => void
-    editingService?: ServiceFormData | null
+    onSubmitService: (data: ServiceOrderProps) => void
+    editingService?: ServiceOrderProps | null
     onDeleteService?: (id: string) => void
-}
-
-export type ServiceFormData = {
-    id: string
-    serviceName: string
-    serviceDescription: string
-    priceInCents: number
-    quantity: number
 }
 
 const MIN_QUANTITY = 1
@@ -35,7 +28,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
         watch,
         reset,
         formState: { errors }
-    } = useForm<ServiceFormData>({
+    } = useForm<ServiceOrderProps>({
         mode: 'onChange',
         defaultValues: {
             serviceName: '',
@@ -72,8 +65,8 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
         setValue('priceInCents', value, { shouldValidate: true })
     }
 
-    function onSubmit(data: ServiceFormData) {
-        const serviceData: ServiceFormData = {
+    function onSubmit(data: ServiceOrderProps) {
+        const serviceData: ServiceOrderProps = {
             ...data,
             id: editingService?.id ?? Date.now().toString(),
         }
@@ -150,6 +143,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                                 <Input
                                     autoCapitalize='words'
                                     placeholder="Nome"
+                                    maxLength={50}
                                     value={value}
                                     onChangeText={onChange}
                                 />
