@@ -49,6 +49,7 @@ export default function NewOrder() {
     const [editingService, setEditingService] = useState<ServiceOrderProps | null>(null)
 
     const [keyboardHeight, setKeyboardHeight] = useState(100);
+    const shouldScrollToEndRef = useRef(false);
 
     const isEditing = route.params?.action === 'edit';
 
@@ -75,6 +76,7 @@ export default function NewOrder() {
             'services',
             current.filter(item => item.id !== serviceId)
         );
+        setShowModal(false)
     }
 
     async function onSubmit(data: ServiceProps) {
@@ -96,15 +98,22 @@ export default function NewOrder() {
     useEffect(() => {
         const showSub = Keyboard.addListener('keyboardDidShow', e => {
             setKeyboardHeight(e.endCoordinates.height);
-        })
+            if (shouldScrollToEndRef.current) {
+                requestAnimationFrame(() => {
+                    scrollRef.current?.scrollToEnd({ animated: true });
+                    shouldScrollToEndRef.current = false;
+                });
+            }
+        });
         const hideSub = Keyboard.addListener('keyboardDidHide', () => {
             setKeyboardHeight(100);
-        })
+        });
         return () => {
             showSub.remove();
             hideSub.remove();
         };
     }, []);
+
 
     useEffect(() => {
         if (route.params?.action === 'create') {
@@ -176,6 +185,7 @@ export default function NewOrder() {
                                             value={value}
                                             onChangeText={onChange}
                                             onBlur={onBlur}
+                                            autoCapitalize='words'
                                             maxLength={50}
                                             placeholder="Título"
                                         />
@@ -203,6 +213,7 @@ export default function NewOrder() {
                                             value={value}
                                             onChangeText={onChange}
                                             maxLength={50}
+                                            autoCapitalize='words'
                                             onBlur={onBlur}
                                             placeholder="Cliente"
                                         />
@@ -240,7 +251,7 @@ export default function NewOrder() {
                         onChangeDiscount={value => setValue('discount', value)}
                         onTotalChange={value => setValue('value', value)}
                         onFocusDiscount={() => {
-                            scrollRef.current?.scrollToEnd({ animated: true });
+                            shouldScrollToEndRef.current = true;
                         }}
 
                     />

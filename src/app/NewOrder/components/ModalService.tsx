@@ -135,7 +135,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                             }}
                             render={({ field: { value, onChange } }) => (
                                 <Input
-                                    autoCapitalize='words'
+                                    autoCapitalize='sentences'
                                     placeholder="Nome"
                                     maxLength={50}
                                     value={value}
@@ -162,7 +162,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                             render={({ field: { value, onChange } }) => (
                                 <Input
                                     placeholder="Descrição"
-                                    autoCapitalize='words'
+                                    autoCapitalize='sentences'
                                     multiline
                                     submitBehavior='blurAndSubmit'
                                     numberOfLines={4}

@@ -18,3 +18,9 @@ export function formatToBRL(value: number | string): string {
     })
 }
 
+export function calcDiscount(totalPrice: number, priceOff: number): number {
+    const validDiscount = Math.min(Math.max(priceOff, 0), 100);
+    const discountAmount = totalPrice * (validDiscount / 100);
+    return Math.round(discountAmount);
+}
+

@@ -1,7 +1,7 @@
 import { Input } from '@/components/Input';
 import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
-import { formatToBRL } from '@/utils/MaskMoney';
+import { calcDiscount, formatToBRL } from '@/utils/MaskMoney';
 import { CreditCard } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -21,12 +21,6 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
 
     const totalItems = services.reduce((acc, service) => acc + service.quantity, 0)
 
-    function calcDiscount(totalPrice: number, priceOff: number): number {
-        const validDiscount = Math.min(Math.max(priceOff, 0), 100);
-        const discountAmount = totalPrice * (validDiscount / 100);
-        return Math.round(discountAmount);
-    }
-
     const totalPriceCents = services.reduce(
         (acc, s) => acc + s.priceInCents * s.quantity,
         0
@@ -35,8 +29,6 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
     useEffect(() => {
         onTotalChange(Math.max(0, totalPriceCents));
     }, [totalPriceCents]);
-
-
 
     return (
         <View style={styles.container}>
