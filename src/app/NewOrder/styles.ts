@@ -69,7 +69,6 @@ export const styles = StyleSheet.create({
         gap: 12,
         width: '100%',
         padding: 20,
-        paddingBottom: 30,
         borderTopWidth: 1,
         borderColor: colors.gray[200],
         backgroundColor: colors.gray.white,

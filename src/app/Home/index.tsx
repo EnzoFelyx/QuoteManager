@@ -54,7 +54,7 @@ export default function Home() {
                 const parsed: ServiceProps[] = JSON.parse(data)
                 const formatted = parsed.map(service => ({
                     ...service,
-                    createdAt: new Date(service.createdAt),
+                    updatedAt: new Date(service.updatedAt),
                 }))
 
                 setServices(formatted)
@@ -87,10 +87,10 @@ export default function Home() {
 
             switch (appliedOrderBy) {
                 case 'recent':
-                    return b.createdAt.getTime() - a.createdAt.getTime()
+                    return b.updatedAt.getTime() - a.updatedAt.getTime()
 
                 case 'old':
-                    return a.createdAt.getTime() - b.createdAt.getTime()
+                    return a.updatedAt.getTime() - b.updatedAt.getTime()
 
                 case 'highest':
                     return b.value - a.value

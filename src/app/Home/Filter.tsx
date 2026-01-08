@@ -5,6 +5,7 @@ import { colors, fontFamily } from '@/styles/theme';
 import { Check, X } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Props = {
     visible: boolean
@@ -70,63 +71,65 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
         >
             <View style={styles.container}>
                 <View style={styles.containerContent}>
-                    <View style={styles.header}>
-                        <Text style={styles.title}>Filtrar e ordernar</Text>
-                        <TouchableOpacity
-                            style={{ padding: 4 }}
-                            onPress={() => onClose()}
-                        >
-                            <X size={24} color={colors.gray[600]} />
-                        </TouchableOpacity>
-                    </View>
+                    <SafeAreaView>
+                        <View style={styles.header}>
+                            <Text style={styles.title}>Filtrar e ordernar</Text>
+                            <TouchableOpacity
+                                style={{ padding: 4 }}
+                                onPress={() => onClose()}
+                            >
+                                <X size={24} color={colors.gray[600]} />
+                            </TouchableOpacity>
+                        </View>
 
-                    <View style={{ padding: 20, gap: 20 }}>
-                        <View style={{ gap: 16 }}>
-                            <Text style={styles.subtitle}>Status</Text>
+                        <View style={{ padding: 20, gap: 20 }}>
+                            <View style={{ gap: 16 }}>
+                                <Text style={styles.subtitle}>Status</Text>
+                                <View style={{ gap: 12 }}>
+                                    {STATUS_OPTIONS.map(status => (
+                                        <Checked
+                                            key={status}
+                                            checked={tempStatus.includes(status)}
+                                            onPress={() => handleToggleStatus(status)}
+                                            label={<Status variant={status} />}
+                                        />
+                                    ))}
+                                </View>
+
+                            </View>
                             <View style={{ gap: 12 }}>
-                                {STATUS_OPTIONS.map(status => (
+                                <Text style={styles.subtitle}>Ordenação</Text>
+                                {ORDER_OPTIONS.map(option => (
                                     <Checked
-                                        key={status}
-                                        checked={tempStatus.includes(status)}
-                                        onPress={() => handleToggleStatus(status)}
-                                        label={<Status variant={status} />}
+                                        key={option.value}
+                                        type="radio"
+                                        checked={tempOrderBy === option.value}
+                                        onPress={() => handleToggleOrder(option.value)}
+                                        label={<Text style={styles.text}>{option.label}</Text>}
                                     />
                                 ))}
                             </View>
-
                         </View>
-                        <View style={{ gap: 12 }}>
-                            <Text style={styles.subtitle}>Ordenação</Text>
-                            {ORDER_OPTIONS.map(option => (
-                                <Checked
-                                    key={option.value}
-                                    type="radio"
-                                    checked={tempOrderBy === option.value}
-                                    onPress={() => handleToggleOrder(option.value)}
-                                    label={<Text style={styles.text}>{option.label}</Text>}
-                                />
-                            ))}
-                        </View>
-                    </View>
 
-                    <View style={styles.footer}>
-                        <Button
-                            variant="secondary"
-                            label="Resetar filtros"
-                            onPress={handleReset}
-                        />
-                        <Button
-                            icon={Check}
-                            label="Aplicar"
-                            onPress={() => {
-                                onApply({
-                                    orderBy: tempOrderBy,
-                                    status: tempStatus,
-                                })
-                                onClose()
-                            }}
-                        />
-                    </View>
+                        <View style={styles.footer}>
+                            <Button
+                                variant="secondary"
+                                label="Resetar filtros"
+                                onPress={handleReset}
+                            />
+                            <Button
+                                icon={Check}
+                                label="Aplicar"
+                                onPress={() => {
+                                    onApply({
+                                        orderBy: tempOrderBy,
+                                        status: tempStatus,
+                                    })
+                                    onClose()
+                                }}
+                            />
+                        </View>
+                    </SafeAreaView>
                 </View>
             </View>
         </Modal>
@@ -172,7 +175,6 @@ const styles = StyleSheet.create({
     },
     footer: {
         padding: 20,
-        paddingBottom: 30,
         gap: 12,
         justifyContent: 'center',
         flexDirection: 'row',

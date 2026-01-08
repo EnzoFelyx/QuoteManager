@@ -7,6 +7,7 @@ import { Check, Minus, Plus, Trash, X } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Keyboard, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Props = {
     visible: boolean
@@ -113,156 +114,158 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                         { paddingBottom: keyboardHeight },
                     ]}
                 >
-                    <View style={styles.header}>
-                        <Text style={styles.title}>{editingService ? 'Editar serviço' : 'Novo serviço'}</Text>
-                        <TouchableOpacity
-                            style={{ padding: 4 }}
-                            onPress={() => onClose()}
-                        >
-                            <X size={24} color={colors.gray[600]} />
-                        </TouchableOpacity>
-                    </View>
+                    <SafeAreaView>
+                        <View style={styles.header}>
+                            <Text style={styles.title}>{editingService ? 'Editar serviço' : 'Novo serviço'}</Text>
+                            <TouchableOpacity
+                                style={{ padding: 4 }}
+                                onPress={() => onClose()}
+                            >
+                                <X size={24} color={colors.gray[600]} />
+                            </TouchableOpacity>
+                        </View>
 
 
-                    <View style={styles.inputContainer}>
-
-                        <Controller
-                            control={control}
-                            name="serviceName"
-                            rules={{
-                                required: 'Nome é obrigatório',
-                                maxLength: { value: 50, message: 'Máximo 50 caracteres' },
-                            }}
-                            render={({ field: { value, onChange } }) => (
-                                <Input
-                                    autoCapitalize='sentences'
-                                    placeholder="Nome"
-                                    maxLength={50}
-                                    value={value}
-                                    onChangeText={onChange}
-                                />
-                            )}
-                        />
-
-                        {errors.serviceName && (
-                            <View style={{ paddingLeft: 16, }}>
-                                <Text style={{ color: colors.danger.base }}>
-                                    {errors.serviceName.message}
-                                </Text>
-                            </View>
-                        )}
-
-                        <Controller
-                            control={control}
-                            name="serviceDescription"
-                            rules={{
-                                required: 'Descrição é obrigatória',
-                                maxLength: { value: 120, message: 'Máximo 120 caracteres' },
-                            }}
-                            render={({ field: { value, onChange } }) => (
-                                <Input
-                                    placeholder="Descrição"
-                                    autoCapitalize='sentences'
-                                    multiline
-                                    submitBehavior='blurAndSubmit'
-                                    numberOfLines={4}
-                                    maxLength={120}
-                                    value={value}
-                                    onChangeText={onChange}
-                                    styleContainer={{
-                                        height: 120,
-                                        alignItems: 'flex-start',
-                                    }}
-                                    style={styles.input}
-                                />
-                            )}
-                        />
-
-                        {errors.serviceDescription && (
-                            <View style={{ paddingLeft: 16, }}>
-                                <Text style={{ color: colors.danger.base }}>
-                                    {errors.serviceDescription.message}
-                                </Text>
-                            </View>
-                        )}
-
-                        <View style={{ flexDirection: 'row', gap: 8 }}>
+                        <View style={styles.inputContainer}>
 
                             <Controller
                                 control={control}
-                                name="priceInCents"
-                                render={() => (
+                                name="serviceName"
+                                rules={{
+                                    required: 'Nome é obrigatório',
+                                    maxLength: { value: 50, message: 'Máximo 50 caracteres' },
+                                }}
+                                render={({ field: { value, onChange } }) => (
                                     <Input
-                                        money
-                                        keyboardType="numeric"
-                                        value={formatToBRL(priceInCents)}
-                                        onChangeText={handleChangeMoney}
-                                        placeholder="0,00"
+                                        autoCapitalize='sentences'
+                                        placeholder="Nome"
+                                        maxLength={50}
+                                        value={value}
+                                        onChangeText={onChange}
                                     />
                                 )}
                             />
 
+                            {errors.serviceName && (
+                                <View style={{ paddingLeft: 16, }}>
+                                    <Text style={{ color: colors.danger.base }}>
+                                        {errors.serviceName.message}
+                                    </Text>
+                                </View>
+                            )}
+
                             <Controller
                                 control={control}
-                                name="quantity"
+                                name="serviceDescription"
                                 rules={{
-                                    min: { value: 1, message: 'Quantidade mínima é 1' },
-                                    max: { value: 9, message: 'Quantidade máxima é 9' },
+                                    required: 'Descrição é obrigatória',
+                                    maxLength: { value: 120, message: 'Máximo 120 caracteres' },
                                 }}
-                                render={() => (
-
-                                    <View style={styles.quantity}>
-                                        <TouchableOpacity
-                                            style={{ padding: 2 }}
-                                            onPress={handleDecrease}
-                                            disabled={quantity === MIN_QUANTITY}
-                                        >
-                                            <Minus
-                                                color={
-                                                    quantity === MIN_QUANTITY
-                                                        ? colors.gray[400]
-                                                        : colors.purple.base
-                                                }
-                                                size={18}
-                                            />
-                                        </TouchableOpacity>
-                                        <Text>{quantity}</Text>
-                                        <TouchableOpacity
-                                            style={{ padding: 2 }}
-                                            onPress={handleIncrease}
-                                            disabled={quantity === MAX_QUANTITY}
-                                        >
-                                            <Plus
-                                                color={
-                                                    quantity === MAX_QUANTITY
-                                                        ? colors.gray[400]
-                                                        : colors.purple.base
-                                                }
-                                                size={18}
-                                            />
-                                        </TouchableOpacity>
-                                    </View>
+                                render={({ field: { value, onChange } }) => (
+                                    <Input
+                                        placeholder="Descrição"
+                                        autoCapitalize='sentences'
+                                        multiline
+                                        submitBehavior='blurAndSubmit'
+                                        numberOfLines={4}
+                                        maxLength={120}
+                                        value={value}
+                                        onChangeText={onChange}
+                                        styleContainer={{
+                                            height: 120,
+                                            alignItems: 'flex-start',
+                                        }}
+                                        style={styles.input}
+                                    />
                                 )}
                             />
-                        </View>
-                    </View>
 
-                    <View style={styles.footer}>
-                        {editingService &&
-                            <TouchableOpacity
-                                activeOpacity={0.5}
-                                style={styles.icons}
-                                onPress={() => onDeleteService?.(editingService.id)}
-                            >
-                                <Trash color={colors.danger.base} size={24} />
-                            </TouchableOpacity>
-                        }
-                        <Button
-                            icon={Check}
-                            label="Salvar"
-                            onPress={handleSubmit(onSubmit)}
-                        />
-                    </View>
+                            {errors.serviceDescription && (
+                                <View style={{ paddingLeft: 16, }}>
+                                    <Text style={{ color: colors.danger.base }}>
+                                        {errors.serviceDescription.message}
+                                    </Text>
+                                </View>
+                            )}
+
+                            <View style={{ flexDirection: 'row', gap: 8 }}>
+
+                                <Controller
+                                    control={control}
+                                    name="priceInCents"
+                                    render={() => (
+                                        <Input
+                                            money
+                                            keyboardType="numeric"
+                                            value={formatToBRL(priceInCents)}
+                                            onChangeText={handleChangeMoney}
+                                            placeholder="0,00"
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    control={control}
+                                    name="quantity"
+                                    rules={{
+                                        min: { value: 1, message: 'Quantidade mínima é 1' },
+                                        max: { value: 9, message: 'Quantidade máxima é 9' },
+                                    }}
+                                    render={() => (
+
+                                        <View style={styles.quantity}>
+                                            <TouchableOpacity
+                                                style={{ padding: 2 }}
+                                                onPress={handleDecrease}
+                                                disabled={quantity === MIN_QUANTITY}
+                                            >
+                                                <Minus
+                                                    color={
+                                                        quantity === MIN_QUANTITY
+                                                            ? colors.gray[400]
+                                                            : colors.purple.base
+                                                    }
+                                                    size={18}
+                                                />
+                                            </TouchableOpacity>
+                                            <Text>{quantity}</Text>
+                                            <TouchableOpacity
+                                                style={{ padding: 2 }}
+                                                onPress={handleIncrease}
+                                                disabled={quantity === MAX_QUANTITY}
+                                            >
+                                                <Plus
+                                                    color={
+                                                        quantity === MAX_QUANTITY
+                                                            ? colors.gray[400]
+                                                            : colors.purple.base
+                                                    }
+                                                    size={18}
+                                                />
+                                            </TouchableOpacity>
+                                        </View>
+                                    )}
+                                />
+                            </View>
+                        </View>
+
+                        <View style={styles.footer}>
+                            {editingService &&
+                                <TouchableOpacity
+                                    activeOpacity={0.5}
+                                    style={styles.icons}
+                                    onPress={() => onDeleteService?.(editingService.id)}
+                                >
+                                    <Trash color={colors.danger.base} size={24} />
+                                </TouchableOpacity>
+                            }
+                            <Button
+                                icon={Check}
+                                label="Salvar"
+                                onPress={handleSubmit(onSubmit)}
+                            />
+                        </View>
+                    </SafeAreaView>
                 </View>
             </View>
         </Modal>
@@ -296,7 +299,6 @@ const styles = StyleSheet.create({
     },
     footer: {
         padding: 20,
-        paddingBottom: 30,
         gap: 12,
         justifyContent: 'center',
         flexDirection: 'row',

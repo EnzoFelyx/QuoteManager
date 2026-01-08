@@ -51,7 +51,6 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         width: '100%',
         padding: 20,
-        paddingBottom: 30,
         borderTopWidth: 1,
         borderColor: colors.gray[200],
         position: 'absolute',
