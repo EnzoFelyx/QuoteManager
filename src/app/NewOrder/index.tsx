@@ -31,8 +31,24 @@ export default function NewOrder() {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [serviceList, setServicesList] = useState<ServiceFormData[]>([])
 
+    const [editingService, setEditingService] = useState<ServiceFormData | null>(null)
+
     function handleAddService(service: ServiceFormData) {
         setServicesList(prev => [...prev, service])
+    }
+
+    function handleUpdateService(service: ServiceFormData) {
+        setServicesList(prev =>
+            prev.map(item =>
+                item.id === service.id ? service : item
+            )
+        )
+    }
+
+    function handleDeleteService(serviceId: string) {
+        setServicesList(prev => prev.filter(item => item.id !== serviceId))
+        setEditingService(null)
+        setShowModal(false)
     }
 
     return (
@@ -76,6 +92,10 @@ export default function NewOrder() {
                     <ServiceList
                         services={serviceList}
                         onAddService={() => setShowModal(true)}
+                        onEditService={(service) => {
+                            setEditingService(service)
+                            setShowModal(true)
+                        }}
                     />
 
                     <Investment />
@@ -90,8 +110,19 @@ export default function NewOrder() {
 
             <ModalService
                 visible={showModal}
-                onClose={() => setShowModal(false)}
-                onSubmitService={handleAddService}
+                onClose={() => {
+                    setShowModal(false)
+                    setEditingService(null)
+                }}
+                onSubmitService={(serviceData: ServiceFormData) => {
+                    if (editingService) {
+                        handleUpdateService(serviceData)
+                    } else {
+                        handleAddService(serviceData)
+                    }
+                }}
+                editingService={editingService}
+                onDeleteService={handleDeleteService}
             />
         </SafeAreaView >
     )

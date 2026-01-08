@@ -2,7 +2,7 @@ import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
-import { Check, Minus, Plus, X } from 'lucide-react-native';
+import { Check, Minus, Plus, Trash, X } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Keyboard, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -11,6 +11,8 @@ type Props = {
     visible: boolean
     onClose: () => void
     onSubmitService: (data: ServiceFormData) => void
+    editingService?: ServiceFormData | null
+    onDeleteService?: (id: string) => void
 }
 
 export type ServiceFormData = {
@@ -24,7 +26,7 @@ export type ServiceFormData = {
 const MIN_QUANTITY = 1
 const MAX_QUANTITY = 9
 
-export default function ModalService({ visible, onClose, onSubmitService }: Props) {
+export default function ModalService({ visible, onClose, onSubmitService, editingService, onDeleteService }: Props) {
 
     const {
         control,
@@ -73,15 +75,9 @@ export default function ModalService({ visible, onClose, onSubmitService }: Prop
     function onSubmit(data: ServiceFormData) {
         const serviceData: ServiceFormData = {
             ...data,
-            id: Date.now().toString(),
+            id: editingService?.id ?? Date.now().toString(),
         }
         onSubmitService(serviceData)
-        reset({
-            serviceName: '',
-            serviceDescription: '',
-            priceInCents: 0,
-            quantity: 1,
-        })
         onClose()
     }
 
@@ -98,6 +94,19 @@ export default function ModalService({ visible, onClose, onSubmitService }: Prop
         };
     }, []);
 
+    useEffect(() => {
+        if (editingService) {
+            reset(editingService)
+        } else {
+            reset({
+                serviceName: '',
+                serviceDescription: '',
+                priceInCents: 0,
+                quantity: 1,
+            })
+        }
+    }, [editingService, reset])
+
     return (
         <Modal
             visible={visible}
@@ -112,7 +121,7 @@ export default function ModalService({ visible, onClose, onSubmitService }: Prop
                     ]}
                 >
                     <View style={styles.header}>
-                        <Text style={styles.title}>Serviço</Text>
+                        <Text style={styles.title}>{editingService ? 'Editar serviço' : 'Novo serviço'}</Text>
                         <TouchableOpacity
                             style={{ padding: 4 }}
                             onPress={() => onClose()}
@@ -245,9 +254,15 @@ export default function ModalService({ visible, onClose, onSubmitService }: Prop
                     </View>
 
                     <View style={styles.footer}>
-                        {/* <TouchableOpacity activeOpacity={0.5} style={styles.icons}>
-                            <Trash color={colors.danger.base} size={24} />
-                        </TouchableOpacity> */}
+                        {editingService &&
+                            <TouchableOpacity
+                                activeOpacity={0.5}
+                                style={styles.icons}
+                                onPress={() => onDeleteService?.(editingService.id)}
+                            >
+                                <Trash color={colors.danger.base} size={24} />
+                            </TouchableOpacity>
+                        }
                         <Button
                             icon={Check}
                             label="Salvar"

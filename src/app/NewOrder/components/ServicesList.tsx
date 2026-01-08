@@ -10,11 +10,11 @@ import { formatToBRL } from '@/utils/MaskMoney';
 type Props = {
     services: ServiceFormData[]
     onAddService: () => void
-    onEditService?: (id: string) => void
+    onEditService: (service: ServiceFormData) => void
     onRemoveService?: (id: string) => void
 }
 
-export default function ServiceList({ services, onAddService }: Props) {
+export default function ServiceList({ services, onAddService, onEditService }: Props) {
 
     return (
         <View style={styles.container}>
@@ -36,19 +36,20 @@ export default function ServiceList({ services, onAddService }: Props) {
                             </Text>
                         </View>
 
-                        <View style={styles.totalPrice}>
-                            <View style={styles.price}>
-                                <Text
-                                    style={styles.brlFormart}>R$</Text>
-                                <Text style={styles.valueText}>{formatToBRL(service.priceInCents)}</Text>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                            <View style={styles.totalPrice}>
+                                <View style={styles.price}>
+                                    <Text
+                                        style={styles.brlFormart}>R$</Text>
+                                    <Text style={styles.valueText}>{formatToBRL(service.priceInCents)}</Text>
+                                </View>
+                                <Text style={styles.quantity}>Qt: {service.quantity}</Text>
+
                             </View>
-                            <Text style={styles.quantity}>Qt: {service.quantity}</Text>
+                            <TouchableOpacity style={styles.icon} onPress={() => onEditService(service)}>
+                                <PencilLine size={20} color={colors.purple.base} />
+                            </TouchableOpacity>
                         </View>
-
-                        <TouchableOpacity style={styles.icon}>
-                            <PencilLine size={20} color={colors.purple.base} />
-                        </TouchableOpacity>
-
                     </View>
                 ))}
                 <Button
@@ -135,8 +136,11 @@ const styles = StyleSheet.create({
         color: colors.gray[600]
     },
     icon: {
-        paddingVertical: 4,
-        paddingHorizontal: 2
+        width: 40,
+        height: 50,
+        alignItems: 'flex-end',
+        justifyContent: 'center',
+        paddingRight: 4,
     },
     button: {
         alignSelf: 'auto',
