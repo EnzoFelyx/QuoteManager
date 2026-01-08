@@ -78,6 +78,12 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
             id: editingService?.id ?? Date.now().toString(),
         }
         onSubmitService(serviceData)
+        reset({
+            serviceName: '',
+            serviceDescription: '',
+            priceInCents: 0,
+            quantity: 1,
+        })
         onClose()
     }
 

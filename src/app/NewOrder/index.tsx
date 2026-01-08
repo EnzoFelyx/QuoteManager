@@ -6,7 +6,7 @@ import { colors, fontFamily } from '@/styles/theme';
 import { useNavigation } from '@react-navigation/native';
 import { Check, ChevronLeft, CreditCard, PencilLine, Plus, Receipt, Store, Tag } from 'lucide-react-native';
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Services from '../Details/components/Services';
 import Investment from './components/Investment';
@@ -53,77 +53,83 @@ export default function NewOrder() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <ScrollView
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 100 }}
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
             >
-                <View style={styles.headerContainer}>
-                    <View style={styles.goBack}>
-                        <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
-                            <ChevronLeft size={24} color={colors.gray[600]} />
-                        </TouchableOpacity>
-                        <Text style={styles.headerTitle}>Orçamento</Text>
-                    </View>
-                </View>
-
-                <View style={styles.containerContent}>
-
-                    <View style={styles.containerInfo}>
-                        <View style={styles.infoHeader}>
-                            <Store size={16} color={colors.purple.base} />
-                            <Text style={styles.infoTitle}>Informações gerais</Text>
-                        </View>
-                        <View style={styles.input}>
-                            <Input
-                                value={orderTitle}
-                                placeholder='Título'
-                                onChangeText={setOrderTitle}
-                            />
-                            <Input
-                                value={orderClient}
-                                placeholder='Cliente'
-                                onChangeText={setOrderClient}
-                            />
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ paddingBottom: 100 }}
+                >
+                    <View style={styles.headerContainer}>
+                        <View style={styles.goBack}>
+                            <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
+                                <ChevronLeft size={24} color={colors.gray[600]} />
+                            </TouchableOpacity>
+                            <Text style={styles.headerTitle}>Orçamento</Text>
                         </View>
                     </View>
 
-                    <StatusOrder />
+                    <View style={styles.containerContent}>
 
-                    <ServiceList
-                        services={serviceList}
-                        onAddService={() => setShowModal(true)}
-                        onEditService={(service) => {
-                            setEditingService(service)
-                            setShowModal(true)
-                        }}
-                    />
+                        <View style={styles.containerInfo}>
+                            <View style={styles.infoHeader}>
+                                <Store size={16} color={colors.purple.base} />
+                                <Text style={styles.infoTitle}>Informações gerais</Text>
+                            </View>
+                            <View style={styles.input}>
+                                <Input
+                                    value={orderTitle}
+                                    placeholder='Título'
+                                    onChangeText={setOrderTitle}
+                                />
+                                <Input
+                                    value={orderClient}
+                                    placeholder='Cliente'
+                                    onChangeText={setOrderClient}
+                                />
+                            </View>
+                        </View>
 
-                    <Investment />
-                </View>
+                        <StatusOrder />
 
-            </ScrollView>
+                        <ServiceList
+                            services={serviceList}
+                            onAddService={() => setShowModal(true)}
+                            onEditService={(service) => {
+                                setEditingService(service)
+                                setShowModal(true)
+                            }}
+                        />
 
+                        <Investment
+                            services={serviceList}
+                        />
+                    </View>
+
+                </ScrollView>
+
+                <ModalService
+                    visible={showModal}
+                    onClose={() => {
+                        setShowModal(false)
+                        setEditingService(null)
+                    }}
+                    onSubmitService={(serviceData: ServiceFormData) => {
+                        if (editingService) {
+                            handleUpdateService(serviceData)
+                        } else {
+                            handleAddService(serviceData)
+                        }
+                    }}
+                    editingService={editingService}
+                    onDeleteService={handleDeleteService}
+                />
+            </KeyboardAvoidingView>
             <View style={styles.footer}>
                 <Button label='Cancelar' variant='secondary' />
                 <Button icon={Check} label='Salvar' />
             </View>
-
-            <ModalService
-                visible={showModal}
-                onClose={() => {
-                    setShowModal(false)
-                    setEditingService(null)
-                }}
-                onSubmitService={(serviceData: ServiceFormData) => {
-                    if (editingService) {
-                        handleUpdateService(serviceData)
-                    } else {
-                        handleAddService(serviceData)
-                    }
-                }}
-                editingService={editingService}
-                onDeleteService={handleDeleteService}
-            />
         </SafeAreaView >
     )
 }
@@ -194,6 +200,6 @@ const styles = StyleSheet.create({
         borderTopWidth: 1,
         borderColor: colors.gray[200],
         backgroundColor: colors.gray.white,
-        bottom: 0,
+        bottom: 10,
     }
 })

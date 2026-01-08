@@ -1,12 +1,31 @@
 import { Input } from '@/components/Input';
 import { colors, fontFamily } from '@/styles/theme';
+import { formatToBRL } from '@/utils/MaskMoney';
 import { CreditCard } from 'lucide-react-native';
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, Text, View } from 'react-native';
+import { ServiceFormData } from './ModalService';
 
-export default function Investment() {
+type Props = {
+    services: ServiceFormData[]
+}
 
-    const [discount, setDiscount] = useState<number>(0);
+export default function Investment({ services }: Props) {
+    console.log(services)
+    const [discount, setDiscount] = useState<string>('0');
+
+    const discountValue = Number(discount) || 0;
+
+    const totalItems = services.reduce((acc, service) => acc + service.quantity, 0)
+
+    const totalPriceCents = services.reduce((acc, service) => acc + service.priceInCents * service.quantity, 0)
+
+    function calcDiscount(totalPrice: number, priceOff: number): number {
+        const validDiscount = Math.min(Math.max(priceOff, 0), 100);
+        const discountAmount = totalPrice * (validDiscount / 100);
+        return Math.round(discountAmount);
+    }
+
 
     return (
         <View style={styles.container}>
@@ -19,8 +38,8 @@ export default function Investment() {
                 <View style={styles.subtotal}>
                     <Text>Subtotal</Text>
                     <View style={styles.subtotalItens}>
-                        <Text>8 itens</Text>
-                        <Text>R$ 3.847.50</Text>
+                        <Text style={styles.countItens}>{totalItems} itens</Text>
+                        <Text style={styles.totalPriceValue}>R$ {formatToBRL(totalPriceCents)}</Text>
                     </View>
                 </View>
 
@@ -29,33 +48,41 @@ export default function Investment() {
                         <Text>Desconto</Text>
                         <View style={{ flexDirection: 'row' }}>
                             <Input
-                               /*  value={String(discount)}
-                                onChangeText={(text) => {
-                                    const numericValue = Number(text.replace(/\D/g, ''))
-                                    setDiscount(numericValue)
-                                }} */
+                                value={discount}
+                                onChangeText={text => {
+                                    const num = Math.max(0, Math.min(100, Number(text) || 0));
+                                    setDiscount(num.toString());
+                                }}
+                                keyboardType='number-pad'
                                 percent
                                 maxLength={2}
-                                style={styles.input}
-                                styleContainer={{ height: 40, maxWidth: 80, }}
+                                style={styles.inputDiscount}
+                                styleContainer={{ height: 40, maxWidth: 80 }}
                             />
 
                         </View>
                     </View>
-                    <Text>- R$ 200,00</Text>
+                    {discountValue > 0 && services.length > 0 && (
+                        <Text style={styles.discountPrice}>- R$ {formatToBRL(calcDiscount(totalPriceCents, discountValue))}</Text>
+                    )}
                 </View>
             </View>
 
             <View style={styles.totalPrice}>
-                <Text>Valor total</Text>
-                <View>
-                    {
-                        <Text>R$ 4.050,00</Text>
-                    }
-                    <Text>R$ 3.847,50</Text>
+                <Text style={[styles.totalPriceValue, { fontFamily: fontFamily.bold }]}>Valor total</Text>
+                <View style={{ alignItems: 'flex-end' }}>
+                    {discountValue > 0 && services.length > 0 && (
+                        <Text style={[styles.infoTitle, { textDecorationLine: 'line-through' }]}>R$ {formatToBRL(totalPriceCents)}</Text>
+                    )}
+                    <View style={{ flexDirection: 'row', gap: 4, alignItems: 'baseline' }}>
+                        <Text style={[styles.countItens, { color: colors.gray[700] }]}>R$</Text>
+                        <Text style={styles.finalPrice}>
+                            {formatToBRL(totalPriceCents - calcDiscount(totalPriceCents, discountValue))}
+                        </Text>
+                    </View>
                 </View>
             </View>
-        </View>
+        </View >
     )
 }
 
@@ -93,12 +120,13 @@ const styles = StyleSheet.create({
     },
     subtotalItens: {
         flexDirection: 'row',
-        gap: 12
+        gap: 12,
+        alignItems: 'baseline'
     },
     discountContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     discount: {
         flexDirection: 'row',
@@ -111,7 +139,8 @@ const styles = StyleSheet.create({
         lineHeight: 24,
         fontFamily: fontFamily.regular,
         color: colors.gray[700],
-        top: 3
+        top: 3,
+        height: '100%',
     },
     totalPrice: {
         paddingHorizontal: 20,
@@ -120,5 +149,37 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         backgroundColor: colors.gray[100],
         alignItems: 'center'
+    },
+    countItens: {
+        fontSize: 12,
+        lineHeight: 16,
+        fontFamily: fontFamily.regular,
+        color: colors.gray[600],
+    },
+    inputDiscount: {
+        flex: 1,
+        fontSize: 16,
+        lineHeight: 15,
+        fontFamily: fontFamily.regular,
+        color: colors.gray[700],
+        height: '100%',
+    },
+    discountPrice: {
+        fontSize: 14,
+        lineHeight: 20,
+        fontFamily: fontFamily.regular,
+        color: colors.danger.base
+    },
+    totalPriceValue: {
+        fontSize: 14,
+        lineHeight: 20,
+        fontFamily: fontFamily.regular,
+        color: colors.gray[700],
+    },
+    finalPrice: {
+        fontSize: 18,
+        lineHeight: 24,
+        fontFamily: fontFamily.bold,
+        color: colors.gray[700]
     }
 })
