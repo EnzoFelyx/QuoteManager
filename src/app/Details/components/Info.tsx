@@ -3,6 +3,7 @@ import { colors, fontFamily } from '@/styles/theme';
 import { format } from 'date-fns';
 import { Store } from 'lucide-react-native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
 }
 
 export default function Info({ service }: Props) {
+
+    const { t } = useTranslation();
 
     return (
         <View style={styles.content}>
@@ -25,12 +28,12 @@ export default function Info({ service }: Props) {
             </View>
             <View style={styles.about}>
                 <View>
-                    <Text style={styles.aboutTitle}>Cliente</Text>
+                    <Text style={styles.aboutTitle}>{t('details.info.client')}</Text>
                     <Text style={styles.aboutSubTitle}>{service?.client}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 12 }}>
                     <View style={{ flex: 1 }}>
-                        <Text style={styles.aboutTitle}>Criado em</Text>
+                        <Text style={styles.aboutTitle}>{t('details.info.createdAt')}</Text>
                         {service && (
                             <Text style={styles.aboutSubTitle}>
                                 {format(service.createdAt, 'dd/MM/yyyy')}
@@ -38,7 +41,7 @@ export default function Info({ service }: Props) {
                         )}
                     </View>
                     <View style={{ flex: 1 }}>
-                        <Text style={styles.aboutTitle}>Atualizado em</Text>
+                        <Text style={styles.aboutTitle}>{t('details.info.updatedAt')}</Text>
                         {service && (
                             <Text style={styles.aboutSubTitle}>
                                 {format(service.updatedAt, 'dd/MM/yyyy')}

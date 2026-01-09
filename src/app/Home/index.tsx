@@ -9,8 +9,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { changeLanguage } from '../../../i18n/changeLanguage';
 import Filter from './Filter';
 import { styles } from './styles';
 
@@ -30,6 +32,8 @@ export default function Home() {
 
     const navigation = useNavigation()
     const route = useRoute<RouteProps>()
+
+    const { t } = useTranslation()
 
     const [services, setServices] = useState<ServiceProps[]>([])
     const [loading, setLoading] = useState(true)
@@ -116,7 +120,7 @@ export default function Home() {
                 </View>
 
                 <View style={styles.valueContainer}>
-                    <Text style={styles.brl}>R$</Text>
+                    <Text style={styles.coinSimbol}>{t("coin")}</Text>
                     <Text style={styles.value}>
                         {item.discount && item.discount > 0
                             ? formatToBRL(item.value - calcDiscount(item.value, item.discount ?? 0))
@@ -155,29 +159,19 @@ export default function Home() {
 
             <View style={{ padding: 20, gap: 16, justifyContent: 'space-between', flexDirection: 'row' }}>
                 <View>
-                    <Text style={{
-                        fontFamily: fontFamily.bold,
-                        fontSize: 18,
-                        lineHeight: 24,
-                        color: colors.purple.base
-                    }}>
-                        Orçamentos
+                    <Text style={styles.header}>
+                        {t('home.header')}
                     </Text>
 
-                    <Text style={{
-                        fontFamily: fontFamily.regular,
-                        fontSize: 14,
-                        lineHeight: 20,
-                        color: colors.gray[500]
-                    }}>
-                        Você tem {draftCount} {draftCount === 1 ? 'item' : 'itens'} em rascunho
+                    <Text style={styles.subtitle}>
+                        {t('home.subtitle', { count: draftCount })}
                     </Text>
                 </View>
 
                 <Button
                     onPress={() => navigation.navigate("newOrder", { action: 'create' })}
                     icon={Plus}
-                    label='Novo'
+                    label={t("button.new")}
                 />
             </View>
 
@@ -188,7 +182,7 @@ export default function Home() {
                         value={search}
                         onChangeText={setSearch}
                         icon={Search}
-                        placeholder='Título ou cliente'
+                        placeholder={t("input.home.placeholder")}
                     />
 
                     <TouchableOpacity

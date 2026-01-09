@@ -25,6 +25,18 @@ export const styles = StyleSheet.create({
         backgroundColor: colors.gray[100],
         borderRadius: 30,
     },
+    header: {
+        fontFamily: fontFamily.bold,
+        fontSize: 18,
+        lineHeight: 24,
+        color: colors.purple.base
+    },
+    subtitle: {
+        fontFamily: fontFamily.regular,
+        fontSize: 14,
+        lineHeight: 20,
+        color: colors.gray[500]
+    },
     filter: {
         height: 48,
         width: 48,
@@ -61,7 +73,7 @@ export const styles = StyleSheet.create({
         alignSelf: 'flex-end',
         alignItems: 'baseline'
     },
-    brl: {
+    coinSimbol: {
         fontSize: 12,
         lineHeight: 16,
         fontFamily: fontFamily.regular,

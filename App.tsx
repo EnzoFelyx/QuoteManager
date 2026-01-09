@@ -1,10 +1,11 @@
-import Home from '@/app/Home';
-import { bootstrapStorage } from '@/storage/storageBootstrap';
 import { Routes } from '@/routes';
+import { bootstrapStorage } from '@/storage/storageBootstrap';
+import { colors } from '@/styles/colors';
 import React, { useEffect, useState } from 'react';
 import { StatusBar, View } from 'react-native';
-import { colors } from '@/styles/colors';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { loadSavedLanguage } from './i18n/changeLanguage';
+import './i18n';
 
 export default function App() {
 
@@ -12,14 +13,15 @@ export default function App() {
 
   useEffect(() => {
     async function init() {
-      await bootstrapStorage()
-      setIsReady(true)
+      await bootstrapStorage();
+      await loadSavedLanguage();
+      setIsReady(true);
     }
-    init()
-  }, [])
+    init();
+  }, []);
 
   if (!isReady) {
-    return null
+    return null;
   }
 
   return (

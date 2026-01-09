@@ -6,6 +6,7 @@ import { formatToBRL } from '@/utils/MaskMoney';
 import { Check, Minus, Plus, Trash, X } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { Keyboard, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,6 +22,8 @@ const MIN_QUANTITY = 1
 const MAX_QUANTITY = 9
 
 export default function ModalService({ visible, onClose, onSubmitService, editingService, onDeleteService }: Props) {
+
+    const { t } = useTranslation()
 
     const { control, handleSubmit, setValue, watch, reset, formState: { errors } } = useForm<ServiceOrderProps>({
         mode: 'onChange',
@@ -58,6 +61,18 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
         const value = Number(onlyNumbers)
 
         setValue('priceInCents', value, { shouldValidate: true })
+    }
+
+    function handleDeleteService() {
+        if (!editingService) return;
+        onDeleteService?.(editingService.id);
+        reset({
+            serviceName: '',
+            serviceDescription: '',
+            priceInCents: 0,
+            quantity: 1,
+        });
+        onClose();
     }
 
     function onSubmit(data: ServiceOrderProps) {
@@ -116,7 +131,10 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                 >
                     <SafeAreaView>
                         <View style={styles.header}>
-                            <Text style={styles.title}>{editingService ? 'Editar serviço' : 'Novo serviço'}</Text>
+                            <Text style={styles.title}>
+                                {editingService ?
+                                    t('newOrder.modalService.editHeader') : t('newOrder.modalService.createHeader')}
+                            </Text>
                             <TouchableOpacity
                                 style={{ padding: 4 }}
                                 onPress={() => onClose()}
@@ -128,65 +146,69 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
 
                         <View style={styles.inputContainer}>
 
-                            <Controller
-                                control={control}
-                                name="serviceName"
-                                rules={{
-                                    required: 'Nome é obrigatório',
-                                    maxLength: { value: 50, message: 'Máximo 50 caracteres' },
-                                }}
-                                render={({ field: { value, onChange } }) => (
-                                    <Input
-                                        autoCapitalize='sentences'
-                                        placeholder="Nome"
-                                        maxLength={50}
-                                        value={value}
-                                        onChangeText={onChange}
-                                    />
+                            <View>
+                                <Controller
+                                    control={control}
+                                    name="serviceName"
+                                    rules={{
+                                        required: t("input.newOrder.modal.name.error.required"),
+                                        maxLength: { value: 49, message: t("input.newOrder.modal.name.error.maxLength") },
+                                    }}
+                                    render={({ field: { value, onChange } }) => (
+                                        <Input
+                                            autoCapitalize='sentences'
+                                            placeholder={t("input.newOrder.modal.name.placeholder")}
+                                            maxLength={50}
+                                            value={value}
+                                            onChangeText={onChange}
+                                        />
+                                    )}
+                                />
+
+                                {errors.serviceName && (
+                                    <View style={{ paddingLeft: 16, }}>
+                                        <Text style={{ color: colors.danger.base }}>
+                                            {errors.serviceName.message}
+                                        </Text>
+                                    </View>
                                 )}
-                            />
+                            </View>
 
-                            {errors.serviceName && (
-                                <View style={{ paddingLeft: 16, }}>
-                                    <Text style={{ color: colors.danger.base }}>
-                                        {errors.serviceName.message}
-                                    </Text>
-                                </View>
-                            )}
+                            <View>
+                                <Controller
+                                    control={control}
+                                    name="serviceDescription"
+                                    rules={{
+                                        required: t("input.newOrder.modal.description.error.required"),
+                                        maxLength: { value: 119, message: t("input.newOrder.modal.description.error.maxLength") },
+                                    }}
+                                    render={({ field: { value, onChange } }) => (
+                                        <Input
+                                            placeholder={t("input.newOrder.modal.description.placeholder")}
+                                            autoCapitalize='sentences'
+                                            multiline
+                                            submitBehavior='blurAndSubmit'
+                                            numberOfLines={4}
+                                            maxLength={120}
+                                            value={value}
+                                            onChangeText={onChange}
+                                            styleContainer={{
+                                                height: 120,
+                                                alignItems: 'flex-start',
+                                            }}
+                                            style={styles.input}
+                                        />
+                                    )}
+                                />
 
-                            <Controller
-                                control={control}
-                                name="serviceDescription"
-                                rules={{
-                                    required: 'Descrição é obrigatória',
-                                    maxLength: { value: 120, message: 'Máximo 120 caracteres' },
-                                }}
-                                render={({ field: { value, onChange } }) => (
-                                    <Input
-                                        placeholder="Descrição"
-                                        autoCapitalize='sentences'
-                                        multiline
-                                        submitBehavior='blurAndSubmit'
-                                        numberOfLines={4}
-                                        maxLength={120}
-                                        value={value}
-                                        onChangeText={onChange}
-                                        styleContainer={{
-                                            height: 120,
-                                            alignItems: 'flex-start',
-                                        }}
-                                        style={styles.input}
-                                    />
+                                {errors.serviceDescription && (
+                                    <View style={{ paddingLeft: 16, }}>
+                                        <Text style={{ color: colors.danger.base }}>
+                                            {errors.serviceDescription.message}
+                                        </Text>
+                                    </View>
                                 )}
-                            />
-
-                            {errors.serviceDescription && (
-                                <View style={{ paddingLeft: 16, }}>
-                                    <Text style={{ color: colors.danger.base }}>
-                                        {errors.serviceDescription.message}
-                                    </Text>
-                                </View>
-                            )}
+                            </View>
 
                             <View style={{ flexDirection: 'row', gap: 8 }}>
 
@@ -199,7 +221,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                                             keyboardType="numeric"
                                             value={formatToBRL(priceInCents)}
                                             onChangeText={handleChangeMoney}
-                                            placeholder="0,00"
+                                            placeholder={t("moneySet")}
                                         />
                                     )}
                                 />
@@ -254,14 +276,14 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                                 <TouchableOpacity
                                     activeOpacity={0.5}
                                     style={styles.icons}
-                                    onPress={() => onDeleteService?.(editingService.id)}
+                                    onPress={handleDeleteService}
                                 >
                                     <Trash color={colors.danger.base} size={24} />
                                 </TouchableOpacity>
                             }
                             <Button
                                 icon={Check}
-                                label="Salvar"
+                                label={t("button.save")}
                                 onPress={handleSubmit(onSubmit)}
                             />
                         </View>

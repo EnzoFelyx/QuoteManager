@@ -2,6 +2,7 @@ import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 type Props = {
@@ -9,6 +10,8 @@ type Props = {
 }
 
 export default function Services({ item }: Props) {
+
+    const { t } = useTranslation();
 
     return (
         <View style={styles.container}>
@@ -19,11 +22,11 @@ export default function Services({ item }: Props) {
             <View style={styles.totalPrice}>
                 <View style={styles.price}>
                     <Text
-                        style={styles.brlFormart}>R$</Text>
+                        style={styles.brlFormart}>{t('coin')}</Text>
                     <Text style={styles.valueText}>{formatToBRL(item.priceInCents)}</Text>
                 </View>
                 <Text style={styles.quantity}>Qt: {item.quantity}</Text>
-            </View> {/* manter Qt: */}
+            </View>
         </View>
     )
 }

@@ -2,6 +2,7 @@ import { Button } from '@/components/Button';
 import { colors } from '@/styles/theme';
 import { Copy, Navigation, PencilLine, Trash } from 'lucide-react-native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 type Props = {
@@ -12,6 +13,8 @@ type Props = {
 }
 
 export default function Footer({ onRemove, onDuplicate, onShare, onEdit }: Props) {
+
+    const { t } = useTranslation()
 
     return (
         <View style={styles.container}>
@@ -32,15 +35,18 @@ export default function Footer({ onRemove, onDuplicate, onShare, onEdit }: Props
                     <Copy color={colors.purple.base} size={22} />
                 </TouchableOpacity>
 
-                <TouchableOpacity 
-                activeOpacity={0.5} 
-                style={styles.icons}
-                onPress={onEdit}
+                <TouchableOpacity
+                    activeOpacity={0.5}
+                    style={styles.icons}
+                    onPress={onEdit}
                 >
                     <PencilLine color={colors.purple.base} size={24} />
                 </TouchableOpacity>
             </View>
-            <Button icon={Navigation} label='Compartilhar' onPress={onShare} />
+            <Button
+                icon={Navigation}
+                label={t("button.share")}
+                onPress={onShare} />
         </View>
     )
 }

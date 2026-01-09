@@ -1,8 +1,12 @@
 {
-    "coin": "R$",
+    "coin": "$",
+    "moneySet": "0.00",
     "details": {
         "header": "Budget",
-        "subtitle": "Included services",
+        "servicesIncluded": {
+            "title": "Included services",
+            "empty": "No services listed as included"
+        },
         "info": {
             "client": "Client",
             "createdAt": "Created at",
@@ -12,16 +16,16 @@
             "subtotal": "Subtotal",
             "discount": "Discount",
             "total": "Total investment"
-        },
-        "filter": {
-            "header": "Filter and sort",
-            "order": "Sorting"
         }
     },
     "home": {
         "header": "Budgets",
-        "subtilteFirstHalf:": "You have",
-        "subtitleSecondHalf": "in draft"
+        "subtitle_one": "You have {{count}} item in draft",
+        "subtitle_other": "You have {{count}} items in draft",
+        "filter": {
+            "header": "Filter and sort",
+            "order": "Sorting"
+        }
     },
     "newOrder": {
         "header": "Budget",
@@ -38,7 +42,7 @@
         "serviceList": "Included services"
     },
     "input": {
-        "homeTitle": {
+        "home": {
             "placeholder": "Title or client"
         },
         "newOrder": {
@@ -73,5 +77,48 @@
                 }
             }
         }
+    },
+    "alert": {
+        "yes": "Yes",
+        "no": "No",
+        "remove": {
+            "title": "Remove",
+            "message": "Are you sure you want to remove this quote?",
+            "sucess": "Quote removed successfully",
+            "error": "Unable to remove quote"
+        },
+        "duplicate": {
+            "title": "Duplicate",
+            "sucess": "Quote duplicated successfully",
+            "error": "Unable to duplicate quote"
+        },
+        "sucess": {
+            "title": "Success",
+            "updated": "Quote updated successfully",
+            "created": "Quote created successfully",
+            "error": "Unable to save the quote"
+        },
+        "error": "Error"
+    },
+    "button": {
+        "share": "Share",
+        "reset": "Reset filters",
+        "apply": "Apply",
+        "new": "New",
+        "cancel": "Cancel",
+        "save": "Save",
+        "add": "Add service"
+    },
+    "sort": {
+        "highest": "Highest price",
+        "lowest": "Lowest price",
+        "recent": "Most recent",
+        "old": "Oldest"
+    },
+    "status": {
+        "sent": "Sent",
+        "draft": "Draft",
+        "approved": "Approved",
+        "declined": "Declined"
     }
 }

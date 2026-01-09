@@ -1,8 +1,12 @@
 {
     "coin": "R$",
+    "moneySet": "0,00",
     "details": {
         "header": "Orçamento",
-        "subtitle": " Serviços inclusos",
+        "servicesIncluded": {
+            "title": "Serviços inclusos",
+            "empty": "Sem serviços inclusos listados"
+        },
         "info": {
             "client": "Cliente",
             "createdAt": "Criado em",
@@ -12,16 +16,16 @@
             "subtotal": "Subtotal",
             "discount": "Desconto",
             "total": "Investimento total"
-        },
-        "filter": {
-            "header": "Filtrar e ordernar",
-            "order": "Ordenação"
         }
     },
     "home": {
         "header": "Orçamentos",
-        "subtilteFirstHalf:": "Você tem",
-        "subtitleSecondHalf": "em rascunho"
+        "subtitle_one": "Você tem {{count}} item em rascunho",
+        "subtitle_other": "Você tem {{count}} itens em rascunho",
+        "filter": {
+            "header": "Filtrar e ordernar",
+            "order": "Ordenação"
+        }
     },
     "newOrder": {
         "header": "Orçamento",
@@ -38,7 +42,7 @@
         "serviceList": "Serviços inclusos"
     },
     "input": {
-        "homeTitle": {
+        "home": {
             "placeholder": "Título ou cliente"
         },
         "newOrder": {
@@ -73,5 +77,48 @@
                 }
             }
         }
+    },
+    "alert": {
+        "yes": "Sim",
+        "no": "Não",
+        "remove": {
+            "title": "Remover",
+            "message": "Tem certeza que deseja remover esta cotação?",
+            "sucess": "Cotação excluída com sucesso",
+            "error": "Não foi possível remover cotação"
+        },
+        "duplicate": {
+            "title": "Duplicar",
+            "sucess": "Cotação duplicada com sucesso",
+            "error": "Não foi possível duplicar"
+        },
+        "sucess": {
+            "title": "Sucesso",
+            "updated": "Cotação atualizada com sucesso",
+            "created": "Cotação criada com sucesso",
+            "error": "Não foi possível salvar a cotação"
+        },
+        "error": "Erro"
+    },
+    "button": {
+        "share": "Compartilhar",
+        "reset": "Resetar filtros",
+        "apply": "Aplicar",
+        "new": "Novo",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "add": "Adicionar serviço"
+    },
+    "sort": {
+        "highest": "Maior valor",
+        "lowest": "Menor valor",
+        "recent": "Mais recente",
+        "old": "Mais antigo"
+    },
+    "status": {
+        "sent": "Enviado",
+        "draft": "Rascunho",
+        "approved": "Aprovado",
+        "declined": "Recusado"
     }
 }

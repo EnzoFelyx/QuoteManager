@@ -1,5 +1,5 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { ChevronLeft, ReceiptText } from 'lucide-react-native';
+import { BrushCleaning, ChevronLeft, ReceiptText } from 'lucide-react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -16,6 +16,7 @@ import { ServiceProps, servicesMock } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { ServiceStorage } from '@/storage/serviceStorage';
 import { styles } from './styles';
+import { useTranslation } from 'react-i18next';
 
 type ProductRouteParams = {
     id: string;
@@ -27,6 +28,8 @@ export default function Details() {
 
     const route = useRoute<RouteProps>()
     const navigation = useNavigation()
+    const { t } = useTranslation();
+
 
     const [service, setService] = useState<ServiceProps | null>(null)
     const [loading, setLoading] = useState(true)
@@ -35,9 +38,9 @@ export default function Details() {
 
     function confirmRemove() {
         if (service) {
-            Alert.alert("Excluir cotação", "Tem certeza que deseja excluir esta cotação?", [
-                { text: "Não", style: 'cancel' },
-                { text: "Sim", onPress: () => handleRemove(service.id) }
+            Alert.alert(t("alert.remove.title"), t("alert.remove.message"), [
+                { text: t("alert.no"), style: 'cancel' },
+                { text: t("alert.yes"), onPress: () => handleRemove(service.id) }
             ])
         }
     }
@@ -46,10 +49,10 @@ export default function Details() {
         try {
             await ServiceStorage.deleteService(id)
             navigation.navigate('home', { refresh: true })
-            Alert.alert("Remover", "Cotação excluída com sucesso")
+            Alert.alert(t("alert.remove.title"), t("alert.remove.sucess"))
         } catch (error) {
             console.log(error)
-            Alert.alert("Remover", "Não foi possível remover.")
+            Alert.alert(t("alert.remove.title"), t("alert.remove.error"))
         }
     }
 
@@ -57,10 +60,10 @@ export default function Details() {
         try {
             await ServiceStorage.duplicateService(id)
             navigation.navigate('home', { refresh: true })
-            Alert.alert("Duplicar", "Cotação duplicada com sucesso")
+            Alert.alert(t("alert.duplicate.title"), t("alert.duplicate.sucess"))
         } catch (error) {
             console.log(error)
-            Alert.alert("Duplicar", "Não foi possível duplicar.")
+            Alert.alert(t("alert.duplicate.title"), t("alert.duplicate.error"))
         }
     }
 
@@ -114,7 +117,7 @@ export default function Details() {
                             <ChevronLeft size={24} color={colors.gray[600]} />
                         </TouchableOpacity>
                         <Text style={styles.headerTitle}>
-                            Orçamento  #{route.params.id}
+                            {t('details.header')}  #{route.params.id}
                         </Text>
                     </View>
                     <Status variant={service?.status} />
@@ -129,7 +132,7 @@ export default function Details() {
                             <View style={styles.listHeader}>
                                 <ReceiptText size={20} color={colors.purple.base} />
                                 <Text style={styles.serviceSubtitle}>
-                                    Serviços inclusos
+                                    {t('details.servicesIncluded.title')}
                                 </Text>
                             </View>
                             <View style={styles.servicesContainer}>
@@ -141,6 +144,14 @@ export default function Details() {
                                     )}
                                     contentContainerStyle={{ gap: 20 }}
                                     scrollEnabled={false}
+                                    ListEmptyComponent={() => (
+                                        <View style={styles.emptyList}>
+                                            <Text style={[styles.serviceSubtitle, { color: colors.gray[400] }]}>
+                                                {t('details.servicesIncluded.empty')}
+                                            </Text>
+                                            <BrushCleaning size={16} color={colors.gray[400]} />
+                                        </View>
+                                    )}
                                 />
                             </View>
                         </View>

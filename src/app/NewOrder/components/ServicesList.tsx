@@ -5,6 +5,7 @@ import { PencilLine, Plus, Receipt } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { formatToBRL } from '@/utils/MaskMoney';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
     services: ServiceOrderProps[]
@@ -15,12 +16,16 @@ type Props = {
 
 export default function ServiceList({ services, onAddService, onEditService }: Props) {
 
+    const { t } = useTranslation()
+
     return (
         <View style={styles.container}>
 
             <View style={styles.infoHeader}>
                 <Receipt size={16} color={colors.purple.base} />
-                <Text style={styles.infoTitle}>Serviços inclusos</Text>
+                <Text style={styles.infoTitle}>
+                    {t('newOrder.serviceList')}
+                </Text>
             </View>
 
             <View style={styles.containerContent}>
@@ -39,7 +44,7 @@ export default function ServiceList({ services, onAddService, onEditService }: P
                             <View style={styles.totalPrice}>
                                 <View style={styles.price}>
                                     <Text
-                                        style={styles.brlFormart}>R$</Text>
+                                        style={styles.brlFormart}>{t("coin")}</Text>
                                     <Text style={styles.valueText}>{formatToBRL(service.priceInCents)}</Text>
                                 </View>
                                 <Text style={styles.quantity}>Qt: {service.quantity}</Text>
@@ -54,7 +59,8 @@ export default function ServiceList({ services, onAddService, onEditService }: P
                 <Button
                     onPress={onAddService}
                     variant='secondary'
-                    icon={Plus} label='Adicionar serviço'
+                    icon={Plus}
+                    label={t("button.add")}
                     styleContainer={styles.button}
                 />
             </View>

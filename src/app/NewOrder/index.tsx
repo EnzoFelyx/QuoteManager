@@ -14,6 +14,7 @@ import ModalService from './components/ModalService';
 import ServiceList from './components/ServicesList';
 import StatusOrder from './components/StatusOrder';
 import { styles } from './styles';
+import { useTranslation } from 'react-i18next';
 
 type NewOrderRouteParams = {
     id?: string;
@@ -26,6 +27,8 @@ export default function NewOrder() {
 
     const navigation = useNavigation()
     const route = useRoute<RouteProps>()
+
+    const { t } = useTranslation()
 
     const now = new Date()
 
@@ -83,15 +86,15 @@ export default function NewOrder() {
         try {
             if (isEditing) {
                 await ServiceStorage.updateService(data);
-                Alert.alert('Sucesso', 'Cotação atualizada com sucesso');
+                Alert.alert(t("alert.sucess.title"), t("alert.sucess.updated"));
             } else {
                 await ServiceStorage.addService(data);
-                Alert.alert('Sucesso', 'Cotação criada com sucesso');
+                Alert.alert(t("alert.sucess.title"), t("alert.sucess.created"));
             }
             navigation.navigate('home', { refresh: true });
         } catch (error) {
             console.error(error);
-            Alert.alert('Erro', 'Não foi possível salvar a cotação');
+            Alert.alert(t("alert.error"), t("alert.duplicate.error"));
         }
     }
 
@@ -159,7 +162,9 @@ export default function NewOrder() {
                         <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
                             <ChevronLeft size={24} color={colors.gray[600]} />
                         </TouchableOpacity>
-                        <Text style={styles.headerTitle}>Orçamento</Text>
+                        <Text style={styles.headerTitle}>
+                            {t('newOrder.header')}
+                        </Text>
                     </View>
                 </View>
 
@@ -168,7 +173,9 @@ export default function NewOrder() {
                     <View style={styles.containerInfo}>
                         <View style={styles.infoHeader}>
                             <Store size={16} color={colors.purple.base} />
-                            <Text style={styles.infoTitle}>Informações gerais</Text>
+                            <Text style={styles.infoTitle}>
+                                {t('newOrder.info')}
+                            </Text>
                         </View>
                         <View style={styles.input}>
 
@@ -177,8 +184,8 @@ export default function NewOrder() {
                                     control={control}
                                     name="title"
                                     rules={{
-                                        required: 'Título é obrigatório',
-                                        maxLength: { value: 50, message: 'Máximo 50 caracteres' }
+                                        required: t("input.newOrder.newOrderTitle.error.required"),
+                                        maxLength: { value: 49, message: t("input.newOrder.newOrderTitle.error.maxLength") }
                                     }}
                                     render={({ field: { onChange, onBlur, value } }) => (
                                         <Input
@@ -187,7 +194,7 @@ export default function NewOrder() {
                                             onBlur={onBlur}
                                             autoCapitalize='words'
                                             maxLength={50}
-                                            placeholder="Título"
+                                            placeholder={t("input.newOrder.newOrderTitle.placeholder")}
                                         />
                                     )}
                                 />
@@ -205,8 +212,8 @@ export default function NewOrder() {
                                     control={control}
                                     name="client"
                                     rules={{
-                                        required: 'Cliente é obrigatório',
-                                        maxLength: { value: 50, message: 'Máximo 50 caracteres' }
+                                        required: t("input.newOrder.newOrderClient.error.required"),
+                                        maxLength: { value: 49, message: t("input.newOrder.newOrderClient.error.maxLength") }
                                     }}
                                     render={({ field: { onChange, onBlur, value } }) => (
                                         <Input
@@ -215,7 +222,7 @@ export default function NewOrder() {
                                             maxLength={50}
                                             autoCapitalize='words'
                                             onBlur={onBlur}
-                                            placeholder="Cliente"
+                                            placeholder={t("input.newOrder.newOrderClient.placeholder")}
                                         />
                                     )}
                                 />
@@ -260,13 +267,13 @@ export default function NewOrder() {
 
             <View style={styles.footer}>
                 <Button
-                    label='Cancelar'
+                    label={t("button.cancel")}
                     variant='secondary'
                     onPress={() => navigation.goBack()}
                 />
                 <Button
                     icon={Check}
-                    label="Salvar"
+                    label={t("button.save")}
                     onPress={handleSubmit(onSubmit)}
                 />
             </View>

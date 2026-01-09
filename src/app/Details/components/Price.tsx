@@ -3,6 +3,7 @@ import { colors, fontFamily } from '@/styles/theme';
 import { formatToBRL } from '@/utils/MaskMoney';
 import { Store } from 'lucide-react-native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 type Props = {
@@ -15,6 +16,8 @@ type ServiceDiscountParams = {
 }
 
 export default function Price({ service }: Props) {
+
+    const { t } = useTranslation();
 
     function discountAmount({ price, discount }: ServiceDiscountParams): number {
         if (discount <= 0) return 0
@@ -30,36 +33,39 @@ export default function Price({ service }: Props) {
 
             <View style={styles.priceContainer}>
                 <View>
-                    {service?.value &&
-                        <View style={styles.subtotal}>
-                            <Text style={styles.priceSubtitle}>Subtotal</Text>
-                            <Text style={[styles.oldValue, { textDecorationLine: service.discount ? 'line-through' : 'none' }]}>
-                                R$ {formatToBRL(service.value)}
-                            </Text>
-                        </View>
-                    }
 
-                    {service?.discount &&
+                    <View style={styles.subtotal}>
+                        <Text style={styles.priceSubtitle}>
+                            {t('details.price.subtotal')}
+                        </Text>
+                        <Text style={[styles.oldValue, { textDecorationLine: service.discount ? 'line-through' : 'none' }]}>
+                            {t('coin')} {formatToBRL(service.value)}
+                        </Text>
+                    </View>
+
+                    {!!service?.discount && (
                         <View style={styles.discountContainer}>
                             <View style={styles.discountSubContainer}>
-                                <Text style={styles.priceSubtitle}>Desconto</Text>
+                                <Text style={styles.priceSubtitle}>{t('details.price.discount')}</Text>
                                 <View style={styles.discount}>
                                     <Text style={styles.discountText}>{service?.discount}% off</Text>
-                                </View>{/* não mudar */}
+                                </View>
                             </View>
                             <Text style={styles.discountText}>
-                                - R$ {formatToBRL(discountAmount({ price: service.value, discount: service.discount }))}
+                                - {t('coin')} {formatToBRL(discountAmount({ price: service.value, discount: service.discount }))}
                             </Text>
                         </View>
-                    }
+                    )}
                 </View>
 
                 <View style={styles.line} />
 
                 <View style={styles.totalContainer}>
-                    <Text style={styles.totalTitle}>Investimento total</Text>
+                    <Text style={styles.totalTitle}>
+                        {t('details.price.total')}
+                    </Text>
                     <View style={styles.alignTextTotal}>
-                        <Text style={styles.brlPrice}>R$</Text>
+                        <Text style={styles.brlPrice}>{t('coin')}</Text>
                         <Text style={styles.toPay}>
                             {service &&
                                 formatToBRL(

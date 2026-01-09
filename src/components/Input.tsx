@@ -1,6 +1,7 @@
 import { fontFamily, colors } from '@/styles/theme';
 import { Calendar, LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleProp, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
 
 type Props = Omit<TextInputProps, 'value'> & {
@@ -24,6 +25,8 @@ export function Input({
 
     const [isFocused, setIsFocused] = useState(false)
 
+    const { t } = useTranslation()
+
     const activeColor = danger
         ? colors.danger.base
         : isFocused
@@ -44,7 +47,7 @@ export function Input({
             ) : null}
 
             {money &&
-                < Text style={[styles.label, { color: activeColor }]}>R$</Text>
+                < Text style={[styles.label, { color: activeColor }]}>{t("coin")}</Text>
             }
 
             <TextInput

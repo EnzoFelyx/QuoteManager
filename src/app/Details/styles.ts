@@ -53,5 +53,12 @@ export const styles = StyleSheet.create({
         lineHeight: 16,
         fontFamily: fontFamily.regular,
         color: colors.gray[500]
+    },
+    emptyList: {
+        paddingVertical: 4,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8
     }
 })

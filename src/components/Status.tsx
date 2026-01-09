@@ -1,4 +1,5 @@
 import { colors, fontFamily } from '@/styles/theme'
+import { useTranslation } from 'react-i18next'
 import { StyleSheet, Text, View } from 'react-native'
 
 export type StatusVariant = 'sent' | 'draft' | 'approved' | 'declined'
@@ -9,27 +10,29 @@ type Props = {
 
 export function Status({ variant = 'sent' }: Props) {
 
+    const { t } = useTranslation()
+
     const VariantStatus = {
         sent: {
-            Text: 'Enviado',
+            Text: t("status.sent"),
             backgroundColor: colors.info.light,
             dotColor: colors.info.base,
             TextColor: colors.info.dark,
         },
         draft: {
-            Text: 'Rascunho',
+            Text: t("status.draft"),
             backgroundColor: colors.gray[300],
             dotColor: colors.gray[400],
             TextColor: colors.gray[500],
         },
         approved: {
-            Text: 'Aprovado',
+            Text: t("status.approved"),
             backgroundColor: colors.success.light,
             dotColor: colors.success.base,
             TextColor: colors.success.dark,
         },
         declined: {
-            Text: 'Recusado',
+            Text: t("status.declined"),
             backgroundColor: colors.danger.light,
             dotColor: colors.danger.base,
             TextColor: colors.danger.dark,

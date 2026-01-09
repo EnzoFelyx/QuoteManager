@@ -4,6 +4,7 @@ import { Status, StatusVariant } from '@/components/Status';
 import { colors, fontFamily } from '@/styles/theme';
 import { Check, X } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -27,14 +28,16 @@ const STATUS_OPTIONS: StatusVariant[] = [
     'declined',
 ];
 
-const ORDER_OPTIONS: { value: Exclude<OrderBy, null>; label: string }[] = [
-    { value: 'highest', label: 'Maior valor' },
-    { value: 'lowest', label: 'Menor valor' },
-    { value: 'recent', label: 'Mais recente' },
-    { value: 'old', label: 'Mais antigo' },
+const ORDER_OPTIONS: { value: Exclude<OrderBy, null> }[] = [
+    { value: 'highest' },
+    { value: 'lowest' },
+    { value: 'recent' },
+    { value: 'old' },
 ];
 
 export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus, onApply }: Props) {
+
+    const { t } = useTranslation();
 
     const [tempOrderBy, setTempOrderBy] = useState<OrderBy>(appliedOrderBy)
     const [tempStatus, setTempStatus] = useState<StatusVariant[]>(appliedStatus)
@@ -73,7 +76,9 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                 <View style={styles.containerContent}>
                     <SafeAreaView>
                         <View style={styles.header}>
-                            <Text style={styles.title}>Filtrar e ordernar</Text>
+                            <Text style={styles.title}>
+                                {t('home.filter.header')}
+                            </Text>
                             <TouchableOpacity
                                 style={{ padding: 4 }}
                                 onPress={() => onClose()}
@@ -83,10 +88,9 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                         </View>
 
                         <View style={{ padding: 20, gap: 20 }}>
-                            {/* não mudar status */}
-                            <View style={{ gap: 16 }}> 
+                            <View style={{ gap: 16 }}>
                                 <Text style={styles.subtitle}>Status</Text>
-                                <View style={{ gap: 12 }}> 
+                                <View style={{ gap: 12 }}>
                                     {STATUS_OPTIONS.map(status => (
                                         <Checked
                                             key={status}
@@ -99,14 +103,20 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
 
                             </View>
                             <View style={{ gap: 12 }}>
-                                <Text style={styles.subtitle}>Ordenação</Text>
+                                <Text style={styles.subtitle}>
+                                    {t('home.filter.order')}
+                                </Text>
                                 {ORDER_OPTIONS.map(option => (
                                     <Checked
                                         key={option.value}
                                         type="radio"
                                         checked={tempOrderBy === option.value}
                                         onPress={() => handleToggleOrder(option.value)}
-                                        label={<Text style={styles.text}>{option.label}</Text>}
+                                        label={
+                                            <Text style={styles.text}>
+                                                {t(`sort.${option.value}`)}
+                                            </Text>
+                                        }
                                     />
                                 ))}
                             </View>
@@ -115,12 +125,12 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                         <View style={styles.footer}>
                             <Button
                                 variant="secondary"
-                                label="Resetar filtros"
+                                label={t("button.reset")}
                                 onPress={handleReset}
                             />
                             <Button
                                 icon={Check}
-                                label="Aplicar"
+                                label={t("button.apply")}
                                 onPress={() => {
                                     onApply({
                                         orderBy: tempOrderBy,
