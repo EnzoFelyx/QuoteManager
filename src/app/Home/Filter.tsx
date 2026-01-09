@@ -83,9 +83,10 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                         </View>
 
                         <View style={{ padding: 20, gap: 20 }}>
-                            <View style={{ gap: 16 }}>
+                            {/* não mudar status */}
+                            <View style={{ gap: 16 }}> 
                                 <Text style={styles.subtitle}>Status</Text>
-                                <View style={{ gap: 12 }}>
+                                <View style={{ gap: 12 }}> 
                                     {STATUS_OPTIONS.map(status => (
                                         <Checked
                                             key={status}

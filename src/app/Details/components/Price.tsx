@@ -45,7 +45,7 @@ export default function Price({ service }: Props) {
                                 <Text style={styles.priceSubtitle}>Desconto</Text>
                                 <View style={styles.discount}>
                                     <Text style={styles.discountText}>{service?.discount}% off</Text>
-                                </View>
+                                </View>{/* não mudar */}
                             </View>
                             <Text style={styles.discountText}>
                                 - R$ {formatToBRL(discountAmount({ price: service.value, discount: service.discount }))}

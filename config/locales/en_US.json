@@ -1,0 +1,77 @@
+{
+    "coin": "R$",
+    "details": {
+        "header": "Budget",
+        "subtitle": "Included services",
+        "info": {
+            "client": "Client",
+            "createdAt": "Created at",
+            "updatedAt": "Updated at"
+        },
+        "price": {
+            "subtotal": "Subtotal",
+            "discount": "Discount",
+            "total": "Total investment"
+        },
+        "filter": {
+            "header": "Filter and sort",
+            "order": "Sorting"
+        }
+    },
+    "home": {
+        "header": "Budgets",
+        "subtilteFirstHalf:": "You have",
+        "subtitleSecondHalf": "in draft"
+    },
+    "newOrder": {
+        "header": "Budget",
+        "info": "General information",
+        "investment": {
+            "header": "Investments",
+            "discount": "Discount",
+            "price": "Total amount"
+        },
+        "modalService": {
+            "editHeader": "Edit service",
+            "createHeader": "New service"
+        },
+        "serviceList": "Included services"
+    },
+    "input": {
+        "homeTitle": {
+            "placeholder": "Title or client"
+        },
+        "newOrder": {
+            "newOrderTitle": {
+                "placeholder": "Title",
+                "error": {
+                    "required": "Title is required",
+                    "maxLength": "Maximum 50 characters"
+                }
+            },
+            "newOrderClient": {
+                "placeholder": "Client",
+                "error": {
+                    "required": "Client is required",
+                    "maxLength": "Maximum 50 characters"
+                }
+            },
+            "modal": {
+                "name": {
+                    "placeholder": "Name",
+                    "error": {
+                        "required": "Name is required",
+                        "maxLength": "Maximum 50 characters"
+                    }
+                },
+                "description": {
+                    "placeholder": "Description",
+                    "error": {
+                        "required": "Description is required",
+                        "maxLength": "Maximum 120 characters"
+                    }
+                }
+            }
+        }
+    }
+}

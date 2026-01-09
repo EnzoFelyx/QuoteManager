@@ -1,0 +1,77 @@
+{
+    "coin": "R$",
+    "details": {
+        "header": "Orçamento",
+        "subtitle": " Serviços inclusos",
+        "info": {
+            "client": "Cliente",
+            "createdAt": "Criado em",
+            "updatedAt": "Atualizado em"
+        },
+        "price": {
+            "subtotal": "Subtotal",
+            "discount": "Desconto",
+            "total": "Investimento total"
+        },
+        "filter": {
+            "header": "Filtrar e ordernar",
+            "order": "Ordenação"
+        }
+    },
+    "home": {
+        "header": "Orçamentos",
+        "subtilteFirstHalf:": "Você tem",
+        "subtitleSecondHalf": "em rascunho"
+    },
+    "newOrder": {
+        "header": "Orçamento",
+        "info": "Informações gerais",
+        "investment": {
+            "header": "Investimentos",
+            "discount": "Desconto",
+            "price": "Valor total"
+        },
+        "modalService": {
+            "editHeader": "Editar serviço",
+            "createHeader": "Novo serviço"
+        },
+        "serviceList": "Serviços inclusos"
+    },
+    "input": {
+        "homeTitle": {
+            "placeholder": "Título ou cliente"
+        },
+        "newOrder": {
+            "newOrderTitle": {
+                "placeholder": "Título",
+                "error": {
+                    "required": "Título é obrigatório",
+                    "maxLength": "Máximo 50 caracteres"
+                }
+            },
+            "newOrderClient": {
+                "placeholder": "Cliente",
+                "error": {
+                    "required": "Cliente é obrigatório",
+                    "maxLength": "Máximo 50 caracteres"
+                }
+            },
+            "modal": {
+                "name": {
+                    "placeholder": "Nome",
+                    "error": {
+                        "required": "Nome é obrigatório",
+                        "maxLength": "Máximo 50 caracteres"
+                    }
+                },
+                "description": {
+                    "placeholder": "Descrição",
+                    "error": {
+                        "required": "Descrição é obrigatória",
+                        "maxLength": "Máximo 120 caracteres"
+                    }
+                }
+            }
+        }
+    }
+}

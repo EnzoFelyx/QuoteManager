@@ -23,7 +23,7 @@ export default function Services({ item }: Props) {
                     <Text style={styles.valueText}>{formatToBRL(item.priceInCents)}</Text>
                 </View>
                 <Text style={styles.quantity}>Qt: {item.quantity}</Text>
-            </View>
+            </View> {/* manter Qt: */}
         </View>
     )
 }
