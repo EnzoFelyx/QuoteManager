@@ -3,8 +3,9 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Home from "@/app/Home";
 import Details from "@/app/Details";
 import NewOrder from "@/app/NewOrder";
+import { AppStackParamList } from "@/types/navigation";
 
-const Stack = createNativeStackNavigator()
+const Stack = createNativeStackNavigator<AppStackParamList>()
 
 export function StackRoutes() {
     return (

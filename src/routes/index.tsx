@@ -1,9 +1,10 @@
 import { NavigationContainer } from "@react-navigation/native";
-import { StackRoutes } from "./StackRoutes";
+import { WelcomeRoute } from "./WelcomeRoute";
+
 export function Routes() {
     return (
         <NavigationContainer>
-            <StackRoutes />
+            <WelcomeRoute />
         </NavigationContainer>
     )
 }

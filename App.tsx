@@ -4,8 +4,8 @@ import { colors } from '@/styles/colors';
 import React, { useEffect, useState } from 'react';
 import { StatusBar, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { loadSavedLanguage } from './i18n/changeLanguage';
 import './i18n';
+import { loadSavedLanguage } from './i18n/changeLanguage';
 
 export default function App() {
 

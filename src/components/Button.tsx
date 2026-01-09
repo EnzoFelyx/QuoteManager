@@ -2,11 +2,12 @@ import { colors, fontFamily } from '@/styles/theme'
 import { LucideIcon } from 'lucide-react-native'
 import { StyleProp, StyleSheet, Text, TouchableOpacity, TouchableOpacityProps, ViewStyle } from 'react-native'
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger'
+type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger'
 
 type Props = TouchableOpacityProps & {
     label: string
     icon?: LucideIcon
+    IconRight?: LucideIcon
     variant?: ButtonVariant
     styleContainer?: StyleProp<ViewStyle>
 }
@@ -14,6 +15,7 @@ type Props = TouchableOpacityProps & {
 export function Button({
     label,
     icon: Icon,
+    IconRight,
     variant = 'primary',
     styleContainer,
     ...rest
@@ -27,6 +29,11 @@ export function Button({
         secondary: {
             backgroundColor: colors.gray[100],
             borderColor: colors.gray[300],
+            contentColor: colors.purple.base,
+        },
+        tertiary: {
+            backgroundColor: colors.gray[100],
+            borderColor: colors.purple.base,
             contentColor: colors.purple.base,
         },
         danger: {
@@ -54,6 +61,12 @@ export function Button({
                 style={[styles.label, { color: colorsVariant.contentColor }]}>
                 {label}
             </Text>
+
+            {IconRight ? (
+                <IconRight size={20} color={colorsVariant.contentColor} />
+            ) : null}
+
+
         </TouchableOpacity >
     )
 }

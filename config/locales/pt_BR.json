@@ -1,6 +1,11 @@
 {
     "coin": "R$",
     "moneySet": "0,00",
+    "welcome": {
+        "title": "Seja bem vindo ao",
+        "description": "Um projeto desenvolvido em parceria com a Rocketseat",
+        "button": "Avançar"
+    },
     "details": {
         "header": "Orçamento",
         "servicesIncluded": {

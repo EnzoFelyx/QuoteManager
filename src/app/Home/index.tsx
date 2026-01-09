@@ -200,11 +200,6 @@ export default function Home() {
                     </TouchableOpacity>
                 </View>
 
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                    <Button label="Português" onPress={() => changeLanguage('pt_br')} />
-                    <Button label="English" onPress={() => changeLanguage('en_us')} />
-                </View>
-
                 <FlatList
                     data={filteredServices}
                     keyExtractor={(item) => item.id}

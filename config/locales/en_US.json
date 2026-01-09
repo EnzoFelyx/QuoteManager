@@ -1,6 +1,11 @@
 {
     "coin": "$",
     "moneySet": "0.00",
+    "welcome": {
+        "title": "Welcome to",
+        "description": "A project developed in partnership with \n Rocketseat",
+        "button": "Continue"
+    },
     "details": {
         "header": "Budget",
         "servicesIncluded": {
