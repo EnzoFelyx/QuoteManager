@@ -1,6 +1,6 @@
 import { ServiceProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
-import { formatToBRL } from '@/utils/MaskMoney';
+import { formatCurrency } from '@/utils/MaskMoney';
 import { Store } from 'lucide-react-native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +39,7 @@ export default function Price({ service }: Props) {
                             {t('details.price.subtotal')}
                         </Text>
                         <Text style={[styles.oldValue, { textDecorationLine: service.discount ? 'line-through' : 'none' }]}>
-                            {t('coin')} {formatToBRL(service.value)}
+                            {t('coin')} {formatCurrency(service.value)}
                         </Text>
                     </View>
 
@@ -52,7 +52,7 @@ export default function Price({ service }: Props) {
                                 </View>
                             </View>
                             <Text style={styles.discountText}>
-                                - {t('coin')} {formatToBRL(discountAmount({ price: service.value, discount: service.discount }))}
+                                - {t('coin')} {formatCurrency(discountAmount({ price: service.value, discount: service.discount }))}
                             </Text>
                         </View>
                     )}
@@ -68,7 +68,7 @@ export default function Price({ service }: Props) {
                         <Text style={styles.brlPrice}>{t('coin')}</Text>
                         <Text style={styles.toPay}>
                             {service &&
-                                formatToBRL(
+                                formatCurrency(
                                     service.discount
                                         ? service.value -
                                         discountAmount({

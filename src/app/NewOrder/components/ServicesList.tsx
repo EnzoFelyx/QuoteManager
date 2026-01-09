@@ -4,7 +4,7 @@ import { colors, fontFamily } from '@/styles/theme';
 import { PencilLine, Plus, Receipt } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { formatToBRL } from '@/utils/MaskMoney';
+import { formatCurrency } from '@/utils/MaskMoney';
 import { useTranslation } from 'react-i18next';
 
 type Props = {
@@ -45,7 +45,7 @@ export default function ServiceList({ services, onAddService, onEditService }: P
                                 <View style={styles.price}>
                                     <Text
                                         style={styles.brlFormart}>{t("coin")}</Text>
-                                    <Text style={styles.valueText}>{formatToBRL(service.priceInCents)}</Text>
+                                    <Text style={styles.valueText}>{formatCurrency(service.priceInCents)}</Text>
                                 </View>
                                 <Text style={styles.quantity}>Qt: {service.quantity}</Text>
 

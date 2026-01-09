@@ -2,7 +2,7 @@ import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
 import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
-import { formatToBRL } from '@/utils/MaskMoney';
+import { formatCurrency } from '@/utils/MaskMoney';
 import { Check, Minus, Plus, Trash, X } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -219,7 +219,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                                         <Input
                                             money
                                             keyboardType="numeric"
-                                            value={formatToBRL(priceInCents)}
+                                            value={formatCurrency(priceInCents)}
                                             onChangeText={handleChangeMoney}
                                             placeholder={t("moneySet")}
                                         />

@@ -4,7 +4,7 @@ import { Status, StatusVariant } from '@/components/Status';
 import { ServiceProps } from '@/mock/services';
 import { STORAGE_KEYS } from '@/storage/serviceStorage';
 import { colors, fontFamily } from '@/styles/theme';
-import { calcDiscount, formatToBRL } from '@/utils/MaskMoney';
+import { calcDiscount, formatCurrency } from '@/utils/MaskMoney';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react-native';
@@ -123,8 +123,8 @@ export default function Home() {
                     <Text style={styles.coinSimbol}>{t("coin")}</Text>
                     <Text style={styles.value}>
                         {item.discount && item.discount > 0
-                            ? formatToBRL(item.value - calcDiscount(item.value, item.discount ?? 0))
-                            : formatToBRL(item.value)
+                            ? formatCurrency(item.value - calcDiscount(item.value, item.discount ?? 0))
+                            : formatCurrency(item.value)
                         }
                     </Text>
                 </View>

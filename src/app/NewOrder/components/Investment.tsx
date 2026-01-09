@@ -1,7 +1,7 @@
 import { Input } from '@/components/Input';
 import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
-import { calcDiscount, formatToBRL } from '@/utils/MaskMoney';
+import { calcDiscount, formatCurrency } from '@/utils/MaskMoney';
 import { CreditCard } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,7 +46,7 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
                     <Text>Subtotal</Text>
                     <View style={styles.subtotalItens}>
                         <Text style={styles.countItens}>{totalItems} itens</Text>
-                        <Text style={styles.totalPriceValue}>{t("coin")} {formatToBRL(totalPriceCents)}</Text>
+                        <Text style={styles.totalPriceValue}>{t("coin")} {formatCurrency(totalPriceCents)}</Text>
                     </View>
                 </View>
 
@@ -70,7 +70,7 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
                         </View>
                     </View>
                     {discountValue > 0 && services.length > 0 && (
-                        <Text style={styles.discountPrice}>- {t("coin")} {formatToBRL(calcDiscount(totalPriceCents, discountValue))}</Text>
+                        <Text style={styles.discountPrice}>- {t("coin")} {formatCurrency(calcDiscount(totalPriceCents, discountValue))}</Text>
                     )}
                 </View>
             </View>
@@ -82,13 +82,13 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
                 <View style={{ alignItems: 'flex-end' }}>
                     {discountValue > 0 && services.length > 0 && (
                         <Text style={[styles.infoTitle, { textDecorationLine: 'line-through' }]}>
-                            {t("coin")} {formatToBRL(totalPriceCents)}
+                            {t("coin")} {formatCurrency(totalPriceCents)}
                         </Text>
                     )}
                     <View style={{ flexDirection: 'row', gap: 4, alignItems: 'baseline' }}>
                         <Text style={[styles.countItens, { color: colors.gray[700] }]}>{t("coin")}</Text>
                         <Text style={styles.finalPrice}>
-                            {formatToBRL(totalPriceCents - calcDiscount(totalPriceCents, discountValue))}
+                            {formatCurrency(totalPriceCents - calcDiscount(totalPriceCents, discountValue))}
                         </Text>
                     </View>
                 </View>
