@@ -5,7 +5,7 @@
         "header": "Budget",
         "servicesIncluded": {
             "title": "Included services",
-            "empty": "No services listed as included"
+            "empty": "No services included"
         },
         "info": {
             "client": "Client",
@@ -20,11 +20,11 @@
     },
     "home": {
         "header": "Budgets",
-        "subtitle_one": "You have {{count}} item in draft",
-        "subtitle_other": "You have {{count}} items in draft",
+        "subtitle_one": "You have {{count}} draft item",
+        "subtitle_other": "You have {{count}} draft items",
         "filter": {
             "header": "Filter and sort",
-            "order": "Sorting"
+            "order": "Sort order"
         }
     },
     "newOrder": {
@@ -84,15 +84,15 @@
         "remove": {
             "title": "Remove",
             "message": "Are you sure you want to remove this quote?",
-            "sucess": "Quote removed successfully",
-            "error": "Unable to remove quote"
+            "success": "Quote removed successfully",
+            "error": "Unable to remove the quote"
         },
         "duplicate": {
             "title": "Duplicate",
-            "sucess": "Quote duplicated successfully",
+            "success": "Quote duplicated successfully",
             "error": "Unable to duplicate quote"
         },
-        "sucess": {
+        "success": {
             "title": "Success",
             "updated": "Quote updated successfully",
             "created": "Quote created successfully",

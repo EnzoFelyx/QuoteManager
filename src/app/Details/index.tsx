@@ -49,7 +49,7 @@ export default function Details() {
         try {
             await ServiceStorage.deleteService(id)
             navigation.navigate('home', { refresh: true })
-            Alert.alert(t("alert.remove.title"), t("alert.remove.sucess"))
+            Alert.alert(t("alert.remove.title"), t("alert.remove.success"))
         } catch (error) {
             console.log(error)
             Alert.alert(t("alert.remove.title"), t("alert.remove.error"))
@@ -60,7 +60,7 @@ export default function Details() {
         try {
             await ServiceStorage.duplicateService(id)
             navigation.navigate('home', { refresh: true })
-            Alert.alert(t("alert.duplicate.title"), t("alert.duplicate.sucess"))
+            Alert.alert(t("alert.duplicate.title"), t("alert.duplicate.success"))
         } catch (error) {
             console.log(error)
             Alert.alert(t("alert.duplicate.title"), t("alert.duplicate.error"))

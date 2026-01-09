@@ -86,10 +86,10 @@ export default function NewOrder() {
         try {
             if (isEditing) {
                 await ServiceStorage.updateService(data);
-                Alert.alert(t("alert.sucess.title"), t("alert.sucess.updated"));
+                Alert.alert(t("alert.success.title"), t("alert.success.updated"));
             } else {
                 await ServiceStorage.addService(data);
-                Alert.alert(t("alert.sucess.title"), t("alert.sucess.created"));
+                Alert.alert(t("alert.success.title"), t("alert.success.created"));
             }
             navigation.navigate('home', { refresh: true });
         } catch (error) {

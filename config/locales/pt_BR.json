@@ -5,7 +5,7 @@
         "header": "Orçamento",
         "servicesIncluded": {
             "title": "Serviços inclusos",
-            "empty": "Sem serviços inclusos listados"
+            "empty": "Nenhum serviço incluso listado"
         },
         "info": {
             "client": "Cliente",
@@ -23,7 +23,7 @@
         "subtitle_one": "Você tem {{count}} item em rascunho",
         "subtitle_other": "Você tem {{count}} itens em rascunho",
         "filter": {
-            "header": "Filtrar e ordernar",
+            "header": "Filtrar e ordenar",
             "order": "Ordenação"
         }
     },
@@ -84,15 +84,15 @@
         "remove": {
             "title": "Remover",
             "message": "Tem certeza que deseja remover esta cotação?",
-            "sucess": "Cotação excluída com sucesso",
-            "error": "Não foi possível remover cotação"
+            "success": "Cotação excluída com sucesso",
+            "error": "Não foi possível remover a cotação"
         },
         "duplicate": {
             "title": "Duplicar",
-            "sucess": "Cotação duplicada com sucesso",
+            "success": "Cotação duplicada com sucesso",
             "error": "Não foi possível duplicar"
         },
-        "sucess": {
+        "success": {
             "title": "Sucesso",
             "updated": "Cotação atualizada com sucesso",
             "created": "Cotação criada com sucesso",
