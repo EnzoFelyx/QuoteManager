@@ -1,9 +1,9 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import * as Sharing from 'expo-sharing';
 import { BrushCleaning, ChevronLeft, ReceiptText } from 'lucide-react-native';
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 
 import Footer from './components/Footer';
@@ -12,11 +12,12 @@ import Price from './components/Price';
 import Services from './components/Services';
 
 import { Status } from '@/components/Status';
-import { ServiceProps, servicesMock } from '@/mock/services';
-import { colors, fontFamily } from '@/styles/theme';
+import { Text } from '@/components/Text';
+import { ServiceProps } from '@/mock/services';
 import { ServiceStorage } from '@/storage/serviceStorage';
-import { styles } from './styles';
+import { colors } from '@/styles/theme';
 import { useTranslation } from 'react-i18next';
+import { styles } from './styles';
 
 type ProductRouteParams = {
     id: string;
@@ -116,7 +117,7 @@ export default function Details() {
                         <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
                             <ChevronLeft size={24} color={colors.gray[600]} />
                         </TouchableOpacity>
-                        <Text style={styles.headerTitle}>
+                        <Text theme='secondary'>
                             {t('details.header')}  #{route.params.id}
                         </Text>
                     </View>
@@ -131,7 +132,7 @@ export default function Details() {
                         <View style={styles.listContainer}>
                             <View style={styles.listHeader}>
                                 <ReceiptText size={20} color={colors.purple.base} />
-                                <Text style={styles.serviceSubtitle}>
+                                <Text size='xs' style={{ color: colors.gray[500] }}>
                                     {t('details.servicesIncluded.title')}
                                 </Text>
                             </View>
@@ -146,7 +147,7 @@ export default function Details() {
                                     scrollEnabled={false}
                                     ListEmptyComponent={() => (
                                         <View style={styles.emptyList}>
-                                            <Text style={[styles.serviceSubtitle, { color: colors.gray[400] }]}>
+                                            <Text size='xs' style={{ color: colors.gray[400] }}>
                                                 {t('details.servicesIncluded.empty')}
                                             </Text>
                                             <BrushCleaning size={16} color={colors.gray[400]} />
@@ -155,9 +156,7 @@ export default function Details() {
                                 />
                             </View>
                         </View>
-
                         <Price service={service} />
-
                     </View>
                 </View>
             </ScrollView>

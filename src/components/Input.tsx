@@ -1,5 +1,5 @@
-import { fontFamily, colors } from '@/styles/theme';
-import { Calendar, LucideIcon } from 'lucide-react-native';
+import { colors, fontFamily } from '@/styles/theme';
+import { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleProp, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';

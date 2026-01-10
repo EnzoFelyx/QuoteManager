@@ -1,11 +1,12 @@
 import { Button } from '@/components/Button';
-import { ServiceOrderProps, ServiceProps } from '@/mock/services';
-import { colors, fontFamily } from '@/styles/theme';
-import { PencilLine, Plus, Receipt } from 'lucide-react-native';
-import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Text } from '@/components/Text';
+import { ServiceOrderProps } from '@/mock/services';
+import { colors } from '@/styles/theme';
 import { formatCurrency } from '@/utils/MaskMoney';
+import { PencilLine, Plus, Receipt } from 'lucide-react-native';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 type Props = {
     services: ServiceOrderProps[]
@@ -23,7 +24,7 @@ export default function ServiceList({ services, onAddService, onEditService }: P
 
             <View style={styles.infoHeader}>
                 <Receipt size={16} color={colors.purple.base} />
-                <Text style={styles.infoTitle}>
+                <Text size='xs' style={{ color: colors.gray[500] }}>
                     {t('newOrder.serviceList')}
                 </Text>
             </View>
@@ -32,10 +33,10 @@ export default function ServiceList({ services, onAddService, onEditService }: P
                 {services.map((service) => (
                     <View key={service.id} style={styles.containerService}>
                         <View style={{ flex: 1 }}>
-                            <Text style={styles.title} numberOfLines={1}>
+                            <Text theme='secondary' numberOfLines={1}>
                                 {service.serviceName}
                             </Text>
-                            <Text style={styles.description} numberOfLines={1}>
+                            <Text size='xs' style={{ color: colors.gray[500] }} numberOfLines={1}>
                                 {service.serviceDescription}
                             </Text>
                         </View>
@@ -43,11 +44,10 @@ export default function ServiceList({ services, onAddService, onEditService }: P
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                             <View style={styles.totalPrice}>
                                 <View style={styles.price}>
-                                    <Text
-                                        style={styles.brlFormart}>{t("coin")}</Text>
-                                    <Text style={styles.valueText}>{formatCurrency(service.priceInCents)}</Text>
+                                    <Text size='xs'>{t("coin")}</Text>
+                                    <Text theme='secondary' size='md'>{formatCurrency(service.priceInCents)}</Text>
                                 </View>
-                                <Text style={styles.quantity}>Qt: {service.quantity}</Text>
+                                <Text size='xs' style={{ color: colors.gray[600] }}>Qt: {service.quantity}</Text>
 
                             </View>
                             <TouchableOpacity style={styles.icon} onPress={() => onEditService(service)}>
@@ -89,29 +89,11 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderColor: colors.gray[200]
     },
-    infoTitle: {
-        fontFamily: fontFamily.regular,
-        color: colors.gray[500],
-        fontSize: 12,
-        lineHeight: 16
-    },
     containerService: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
         gap: 16
-    },
-    title: {
-        fontFamily: fontFamily.bold,
-        fontSize: 14,
-        lineHeight: 20,
-        color: colors.gray[700]
-    },
-    description: {
-        fontFamily: fontFamily.regular,
-        fontSize: 12,
-        lineHeight: 16,
-        color: colors.gray[500]
     },
     totalPrice: {
         alignSelf: 'center',
@@ -121,24 +103,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 4,
         alignItems: 'baseline'
-    },
-    brlFormart: {
-        fontFamily: fontFamily.regular,
-        fontSize: 12,
-        lineHeight: 16,
-        color: colors.gray[700]
-    },
-    valueText: {
-        fontFamily: fontFamily.bold,
-        fontSize: 16,
-        lineHeight: 24,
-        color: colors.gray[700]
-    },
-    quantity: {
-        fontFamily: fontFamily.regular,
-        fontSize: 12,
-        lineHeight: 16,
-        color: colors.gray[600]
     },
     icon: {
         width: 40,

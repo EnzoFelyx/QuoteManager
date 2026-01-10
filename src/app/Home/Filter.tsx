@@ -1,11 +1,12 @@
 import { Button } from '@/components/Button';
 import { Checked } from '@/components/Checked';
 import { Status, StatusVariant } from '@/components/Status';
+import { Text } from '@/components/Text';
 import { colors, fontFamily } from '@/styles/theme';
 import { Check, X } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Props = {
@@ -76,7 +77,7 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                 <View style={styles.containerContent}>
                     <SafeAreaView>
                         <View style={styles.header}>
-                            <Text style={styles.title}>
+                            <Text theme='secondary'>
                                 {t('home.filter.header')}
                             </Text>
                             <TouchableOpacity
@@ -89,7 +90,7 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
 
                         <View style={{ padding: 20, gap: 20 }}>
                             <View style={{ gap: 16 }}>
-                                <Text style={styles.subtitle}>Status</Text>
+                                <Text size='xs' style={{ color: colors.gray[500] }}>Status</Text>
                                 <View style={{ gap: 12 }}>
                                     {STATUS_OPTIONS.map(status => (
                                         <Checked
@@ -103,7 +104,7 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
 
                             </View>
                             <View style={{ gap: 12 }}>
-                                <Text style={styles.subtitle}>
+                                <Text size='xs' style={{ color: colors.gray[500] }}>
                                     {t('home.filter.order')}
                                 </Text>
                                 {ORDER_OPTIONS.map(option => (
@@ -113,7 +114,7 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
                                         checked={tempOrderBy === option.value}
                                         onPress={() => handleToggleOrder(option.value)}
                                         label={
-                                            <Text style={styles.text}>
+                                            <Text size='md' style={{ color: colors.gray[600] }}>
                                                 {t(`sort.${option.value}`)}
                                             </Text>
                                         }
@@ -165,24 +166,6 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         borderBottomWidth: 1,
         borderColor: colors.gray[200]
-    },
-    title: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
-    },
-    subtitle: {
-        fontFamily: fontFamily.regular,
-        fontSize: 12,
-        lineHeight: 16,
-        color: colors.gray[500]
-    },
-    text: {
-        fontSize: 16,
-        fontFamily: fontFamily.regular,
-        lineHeight: 24,
-        color: colors.gray[600]
     },
     footer: {
         padding: 20,

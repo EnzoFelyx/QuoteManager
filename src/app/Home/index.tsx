@@ -3,18 +3,18 @@ import { Input } from '@/components/Input';
 import { Status, StatusVariant } from '@/components/Status';
 import { ServiceProps } from '@/mock/services';
 import { STORAGE_KEYS } from '@/storage/serviceStorage';
-import { colors, fontFamily } from '@/styles/theme';
+import { colors } from '@/styles/theme';
 import { calcDiscount, formatCurrency } from '@/utils/MaskMoney';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { changeLanguage } from '../../../i18n/changeLanguage';
 import Filter from './Filter';
 import { styles } from './styles';
+import { Text } from '@/components/Text';
 
 type ServiceItemProps = {
     item: ServiceProps
@@ -115,13 +115,13 @@ export default function Home() {
                 activeOpacity={0.6}
             >
                 <View style={{ gap: 4, flex: 1 }}>
-                    <Text style={styles.titleItem}>{item.title}</Text>
-                    <Text style={styles.clientItem}>{item.client}</Text>
+                    <Text theme='secondary' size='md'>{item.title}</Text>
+                    <Text>{item.client}</Text>
                 </View>
 
                 <View style={styles.valueContainer}>
-                    <Text style={styles.coinSimbol}>{t("coin")}</Text>
-                    <Text style={styles.value}>
+                    <Text size='xs'>{t("coin")}</Text>
+                    <Text theme='secondary' size='md'>
                         {item.discount && item.discount > 0
                             ? formatCurrency(item.value - calcDiscount(item.value, item.discount ?? 0))
                             : formatCurrency(item.value)
@@ -159,11 +159,11 @@ export default function Home() {
 
             <View style={{ padding: 20, gap: 16, justifyContent: 'space-between', flexDirection: 'row' }}>
                 <View>
-                    <Text style={styles.header}>
+                    <Text theme='secondary' size='lg' purple>
                         {t('home.header')}
                     </Text>
 
-                    <Text style={styles.subtitle}>
+                    <Text style={{ color: colors.gray[500] }}>
                         {t('home.subtitle', { count: draftCount })}
                     </Text>
                 </View>

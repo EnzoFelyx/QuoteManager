@@ -1,12 +1,13 @@
 import { Button } from '@/components/Button';
 import React, { useEffect, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { changeLanguage } from '../../i18n/changeLanguage';
 import { fontFamily } from '@/styles/fontFamily';
 import { colors } from '@/styles/colors';
 import { ChevronRight } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
+import { Text } from '@/components/Text';
 
 type Language = 'pt_br' | 'en_us';
 
@@ -49,15 +50,16 @@ export default function Welcome() {
             <View style={styles.content}>
                 <View style={styles.header}>
                     <View style={{ paddingHorizontal: 16 }}>
-                        <Text style={styles.welcome}>
+
+                        <Text theme='secondary' size='xl' style={{ textAlign: 'center' }}>
                             {t("welcome.title")}
                         </Text>
-                        <Text style={styles.title}>
+                        <Text theme='secondary' size='2xl' purple style={{ textAlign: 'center' }}>
                             Quote Manager
                         </Text>
                     </View>
                     <View style={{ paddingHorizontal: 16, marginTop: 20 }}>
-                        <Text style={styles.description}>
+                        <Text size='xs' style={{ color: colors.gray[500], textAlign: 'center' }}>
                             {t("welcome.description")}
                         </Text>
                     </View>
@@ -97,7 +99,7 @@ export default function Welcome() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.gray.white,
     },
     content: {
         flex: 1,
@@ -114,27 +116,6 @@ const styles = StyleSheet.create({
     },
     header: {
         paddingTop: 20
-    },
-    welcome: {
-        fontFamily: fontFamily.bold,
-        fontSize: 22,
-        lineHeight: 34,
-        color: colors.gray[700],
-        textAlign: 'center'
-    },
-    title: {
-        fontFamily: fontFamily.bold,
-        fontSize: 32,
-        lineHeight: 50,
-        color: colors.purple.base,
-        textAlign: 'center'
-    },
-    description: {
-        fontFamily: fontFamily.regular,
-        fontSize: 12,
-        lineHeight: 16,
-        color: colors.gray[500],
-        textAlign: 'center'
     },
     actions: {
         alignItems: 'center',

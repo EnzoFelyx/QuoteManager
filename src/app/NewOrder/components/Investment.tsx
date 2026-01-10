@@ -1,11 +1,12 @@
 import { Input } from '@/components/Input';
+import { Text } from '@/components/Text';
 import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { calcDiscount, formatCurrency } from '@/utils/MaskMoney';
 import { CreditCard } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 type Props = {
     services: ServiceOrderProps[];
@@ -36,7 +37,7 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
         <View style={styles.container}>
             <View style={styles.infoHeader}>
                 <CreditCard size={16} color={colors.purple.base} />
-                <Text style={styles.infoTitle}>
+                <Text size='xs' style={{ color: colors.gray[500] }}>
                     {t('newOrder.investment.header')}
                 </Text>
             </View>
@@ -45,8 +46,8 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
                 <View style={styles.subtotal}>
                     <Text>Subtotal</Text>
                     <View style={styles.subtotalItens}>
-                        <Text style={styles.countItens}>{totalItems} itens</Text>
-                        <Text style={styles.totalPriceValue}>{t("coin")} {formatCurrency(totalPriceCents)}</Text>
+                        <Text size='xs' style={{ color: colors.gray[600] }}>{totalItems} itens</Text>
+                        <Text>{t("coin")} {formatCurrency(totalPriceCents)}</Text>
                     </View>
                 </View>
 
@@ -70,24 +71,26 @@ export default function Investment({ services, discount, onChangeDiscount, onTot
                         </View>
                     </View>
                     {discountValue > 0 && services.length > 0 && (
-                        <Text style={styles.discountPrice}>- {t("coin")} {formatCurrency(calcDiscount(totalPriceCents, discountValue))}</Text>
+                        <Text style={{ color: colors.danger.base }}>
+                            - {t("coin")} {formatCurrency(calcDiscount(totalPriceCents, discountValue))}
+                        </Text>
                     )}
                 </View>
             </View>
 
             <View style={styles.totalPrice}>
-                <Text style={[styles.totalPriceValue, { fontFamily: fontFamily.bold }]}>
+                <Text theme='secondary'>
                     {t('newOrder.investment.price')}
                 </Text>
                 <View style={{ alignItems: 'flex-end' }}>
                     {discountValue > 0 && services.length > 0 && (
-                        <Text style={[styles.infoTitle, { textDecorationLine: 'line-through' }]}>
+                        <Text size='xs' style={styles.infoTitle}>
                             {t("coin")} {formatCurrency(totalPriceCents)}
                         </Text>
                     )}
                     <View style={{ flexDirection: 'row', gap: 4, alignItems: 'baseline' }}>
-                        <Text style={[styles.countItens, { color: colors.gray[700] }]}>{t("coin")}</Text>
-                        <Text style={styles.finalPrice}>
+                        <Text size='xs'>{t("coin")}</Text>
+                        <Text theme='secondary' size='lg'>
                             {formatCurrency(totalPriceCents - calcDiscount(totalPriceCents, discountValue))}
                         </Text>
                     </View>
@@ -113,10 +116,8 @@ const styles = StyleSheet.create({
         borderColor: colors.gray[200]
     },
     infoTitle: {
-        fontFamily: fontFamily.regular,
+        textDecorationLine: 'line-through',
         color: colors.gray[500],
-        fontSize: 12,
-        lineHeight: 16
     },
     containerContant: {
         padding: 16,
@@ -161,12 +162,6 @@ const styles = StyleSheet.create({
         backgroundColor: colors.gray[100],
         alignItems: 'center'
     },
-    countItens: {
-        fontSize: 12,
-        lineHeight: 16,
-        fontFamily: fontFamily.regular,
-        color: colors.gray[600],
-    },
     inputDiscount: {
         flex: 1,
         fontSize: 16,
@@ -174,23 +169,5 @@ const styles = StyleSheet.create({
         fontFamily: fontFamily.regular,
         color: colors.gray[700],
         height: '100%',
-    },
-    discountPrice: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.regular,
-        color: colors.danger.base
-    },
-    totalPriceValue: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.regular,
-        color: colors.gray[700],
-    },
-    finalPrice: {
-        fontSize: 18,
-        lineHeight: 24,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
     }
 })

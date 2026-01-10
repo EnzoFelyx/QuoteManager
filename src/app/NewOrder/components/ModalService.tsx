@@ -1,5 +1,6 @@
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
+import { Text } from '@/components/Text';
 import { ServiceOrderProps } from '@/mock/services';
 import { colors, fontFamily } from '@/styles/theme';
 import { formatCurrency } from '@/utils/MaskMoney';
@@ -7,7 +8,7 @@ import { Check, Minus, Plus, Trash, X } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Keyboard, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Props = {
@@ -131,7 +132,7 @@ export default function ModalService({ visible, onClose, onSubmitService, editin
                 >
                     <SafeAreaView>
                         <View style={styles.header}>
-                            <Text style={styles.title}>
+                            <Text theme='secondary'>
                                 {editingService ?
                                     t('newOrder.modalService.editHeader') : t('newOrder.modalService.createHeader')}
                             </Text>

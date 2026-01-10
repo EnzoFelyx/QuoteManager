@@ -1,4 +1,4 @@
-import { fontFamily, colors } from "@/styles/theme";
+import { colors } from "@/styles/theme";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -23,12 +23,6 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 16
     },
-    headerTitle: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
-    },
     listContainer: {
         marginTop: 20,
         borderWidth: 1,
@@ -47,12 +41,6 @@ export const styles = StyleSheet.create({
     servicesContainer: {
         paddingHorizontal: 20,
         paddingVertical: 16,
-    },
-    serviceSubtitle: {
-        fontSize: 12,
-        lineHeight: 16,
-        fontFamily: fontFamily.regular,
-        color: colors.gray[500]
     },
     emptyList: {
         paddingVertical: 4,

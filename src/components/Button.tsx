@@ -1,6 +1,7 @@
-import { colors, fontFamily } from '@/styles/theme'
+import { colors } from '@/styles/theme'
 import { LucideIcon } from 'lucide-react-native'
-import { StyleProp, StyleSheet, Text, TouchableOpacity, TouchableOpacityProps, ViewStyle } from 'react-native'
+import { StyleProp, StyleSheet, TouchableOpacity, TouchableOpacityProps, ViewStyle } from 'react-native'
+import { Text } from './Text'
 
 type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger'
 
@@ -57,8 +58,7 @@ export function Button({
             ) : null}
 
 
-            <Text
-                style={[styles.label, { color: colorsVariant.contentColor }]}>
+            <Text theme='secondary' style={{ color: colorsVariant.contentColor }}>
                 {label}
             </Text>
 
@@ -81,10 +81,5 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
-    },
-    label: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.bold,
     }
 })

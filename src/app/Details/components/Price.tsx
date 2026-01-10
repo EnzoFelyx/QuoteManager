@@ -1,10 +1,11 @@
+import { Text } from '@/components/Text';
 import { ServiceProps } from '@/mock/services';
-import { colors, fontFamily } from '@/styles/theme';
+import { colors } from '@/styles/theme';
 import { formatCurrency } from '@/utils/MaskMoney';
 import { Store } from 'lucide-react-native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 type Props = {
     service: ServiceProps
@@ -35,10 +36,14 @@ export default function Price({ service }: Props) {
                 <View>
 
                     <View style={styles.subtotal}>
-                        <Text style={styles.priceSubtitle}>
+                        <Text style={{ color: colors.gray[600] }}>
                             {t('details.price.subtotal')}
                         </Text>
-                        <Text style={[styles.oldValue, { textDecorationLine: service.discount ? 'line-through' : 'none' }]}>
+                        <Text
+                            size='xs'
+                            theme='secondary'
+                            style={{ textDecorationLine: service.discount ? 'line-through' : 'none', color: colors.gray[600] }}
+                        >
                             {t('coin')} {formatCurrency(service.value)}
                         </Text>
                     </View>
@@ -46,12 +51,12 @@ export default function Price({ service }: Props) {
                     {!!service?.discount && (
                         <View style={styles.discountContainer}>
                             <View style={styles.discountSubContainer}>
-                                <Text style={styles.priceSubtitle}>{t('details.price.discount')}</Text>
+                                <Text style={{ color: colors.gray[600], }}>{t('details.price.discount')}</Text>
                                 <View style={styles.discount}>
-                                    <Text style={styles.discountText}>{service?.discount}% off</Text>
+                                    <Text theme='secondary' size='xs' success >{service?.discount}% off</Text>
                                 </View>
                             </View>
-                            <Text style={styles.discountText}>
+                            <Text theme='secondary' size='xs' success>
                                 - {t('coin')} {formatCurrency(discountAmount({ price: service.value, discount: service.discount }))}
                             </Text>
                         </View>
@@ -61,12 +66,12 @@ export default function Price({ service }: Props) {
                 <View style={styles.line} />
 
                 <View style={styles.totalContainer}>
-                    <Text style={styles.totalTitle}>
+                    <Text theme='secondary'>
                         {t('details.price.total')}
                     </Text>
                     <View style={styles.alignTextTotal}>
-                        <Text style={styles.brlPrice}>{t('coin')}</Text>
-                        <Text style={styles.toPay}>
+                        <Text size='xs'>{t('coin')}</Text>
+                        <Text theme='secondary' size='lg'>
                             {service &&
                                 formatCurrency(
                                     service.discount
@@ -82,7 +87,7 @@ export default function Price({ service }: Props) {
                     </View>
                 </View>
             </View>
-        </View>
+        </View >
     )
 }
 
@@ -109,18 +114,6 @@ const styles = StyleSheet.create({
         flex: 1,
         gap: 8
     },
-    oldValue: {
-        color: colors.gray[600],
-        fontFamily: fontFamily.bold,
-        fontSize: 12,
-        lineHeight: 16,
-    },
-    priceSubtitle: {
-        color: colors.gray[600],
-        fontFamily: fontFamily.regular,
-        fontSize: 14,
-        lineHeight: 20,
-    },
     subtotal: {
         flexDirection: 'row',
         justifyContent: 'space-between'
@@ -140,12 +133,6 @@ const styles = StyleSheet.create({
         paddingVertical: 2,
         borderRadius: 6,
     },
-    discountText: {
-        color: colors.success.dark,
-        fontFamily: fontFamily.bold,
-        fontSize: 12,
-        lineHeight: 16,
-    },
     line: {
         height: 1,
         borderWidth: 1,
@@ -156,27 +143,9 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'baseline'
     },
-    totalTitle: {
-        fontFamily: fontFamily.bold,
-        fontSize: 14,
-        lineHeight: 20,
-        color: colors.gray[700],
-    },
     alignTextTotal: {
         flexDirection: 'row',
         gap: 4,
         alignItems: 'baseline'
-    },
-    brlPrice: {
-        fontSize: 12,
-        lineHeight: 16,
-        fontFamily: fontFamily.regular,
-        color: colors.gray[700]
-    },
-    toPay: {
-        fontSize: 18,
-        lineHeight: 26,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
     }
 })

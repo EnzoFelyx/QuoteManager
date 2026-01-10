@@ -1,4 +1,4 @@
-import { colors, fontFamily } from "@/styles/theme";
+import { colors } from "@/styles/theme";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -28,12 +28,6 @@ export const styles = StyleSheet.create({
         borderColor: colors.gray[200],
         borderRadius: 10
     },
-    headerTitle: {
-        fontSize: 14,
-        lineHeight: 20,
-        fontFamily: fontFamily.bold,
-        color: colors.gray[700]
-    },
     containerContent: {
         padding: 20,
         gap: 20
@@ -51,12 +45,6 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         borderBottomWidth: 1,
         borderColor: colors.gray[200]
-    },
-    infoTitle: {
-        fontFamily: fontFamily.regular,
-        color: colors.gray[500],
-        fontSize: 12,
-        lineHeight: 16
     },
     input: {
         padding: 16,

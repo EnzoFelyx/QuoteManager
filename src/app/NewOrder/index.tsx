@@ -1,5 +1,6 @@
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
+import { Text } from '@/components/Text';
 import { ServiceOrderProps, ServiceProps } from '@/mock/services';
 import { generateId, ServiceStorage } from '@/storage/serviceStorage';
 import { colors } from '@/styles/theme';
@@ -7,14 +8,14 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Check, ChevronLeft, Store } from 'lucide-react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { ActivityIndicator, Alert, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Alert, Keyboard, ScrollView, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Investment from './components/Investment';
 import ModalService from './components/ModalService';
 import ServiceList from './components/ServicesList';
 import StatusOrder from './components/StatusOrder';
 import { styles } from './styles';
-import { useTranslation } from 'react-i18next';
 
 type NewOrderRouteParams = {
     id?: string;
@@ -162,7 +163,7 @@ export default function NewOrder() {
                         <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
                             <ChevronLeft size={24} color={colors.gray[600]} />
                         </TouchableOpacity>
-                        <Text style={styles.headerTitle}>
+                        <Text theme='secondary'>
                             {t('newOrder.header')}
                         </Text>
                     </View>
@@ -173,7 +174,7 @@ export default function NewOrder() {
                     <View style={styles.containerInfo}>
                         <View style={styles.infoHeader}>
                             <Store size={16} color={colors.purple.base} />
-                            <Text style={styles.infoTitle}>
+                            <Text size='xs' style={{ color: colors.gray[500], }}>
                                 {t('newOrder.info')}
                             </Text>
                         </View>
