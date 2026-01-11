@@ -1,13 +1,12 @@
 import { Button } from '@/components/Button';
-import React, { useEffect, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-import { changeLanguage } from '../../i18n/changeLanguage';
-import { fontFamily } from '@/styles/fontFamily';
-import { colors } from '@/styles/colors';
-import { ChevronRight } from 'lucide-react-native';
-import { useTranslation } from 'react-i18next';
-import { useNavigation } from '@react-navigation/native';
 import { Text } from '@/components/Text';
+import { colors } from '@/styles/colors';
+import { useNavigation } from '@react-navigation/native';
+import { ChevronRight } from 'lucide-react-native';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import { changeLanguage } from '../../i18n/changeLanguage';
 
 type Language = 'pt_br' | 'en_us';
 

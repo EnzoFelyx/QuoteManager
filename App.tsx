@@ -1,5 +1,4 @@
 import { Routes } from '@/routes';
-import { bootstrapStorage } from '@/storage/storageBootstrap';
 import { colors } from '@/styles/colors';
 import React, { useEffect, useState } from 'react';
 import { StatusBar, View } from 'react-native';
@@ -13,7 +12,6 @@ export default function App() {
 
   useEffect(() => {
     async function init() {
-      await bootstrapStorage();
       await loadSavedLanguage();
       setIsReady(true);
     }

@@ -30,10 +30,10 @@ const STATUS_OPTIONS: StatusVariant[] = [
 ];
 
 const ORDER_OPTIONS: { value: Exclude<OrderBy, null> }[] = [
-    { value: 'highest' },
-    { value: 'lowest' },
     { value: 'recent' },
     { value: 'old' },
+    { value: 'highest' },
+    { value: 'lowest' }
 ];
 
 export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus, onApply }: Props) {
@@ -57,7 +57,7 @@ export default function Filter({ visible, onClose, appliedOrderBy, appliedStatus
 
     function handleReset() {
         setTempStatus([]);
-        setTempOrderBy('highest');
+        setTempOrderBy('recent');
     }
 
     useEffect(() => {

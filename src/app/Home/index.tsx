@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Filter from './Filter';
 import { styles } from './styles';
 import { Text } from '@/components/Text';
+import { bootstrapStorage } from '@/storage/storageBootstrap';
 
 type ServiceItemProps = {
     item: ServiceProps
@@ -38,7 +39,7 @@ export default function Home() {
     const [services, setServices] = useState<ServiceProps[]>([])
     const [loading, setLoading] = useState(true)
 
-    const [appliedOrderBy, setAppliedOrderBy] = useState<OrderBy>('highest')
+    const [appliedOrderBy, setAppliedOrderBy] = useState<OrderBy>('recent')
     const [appliedStatus, setAppliedStatus] = useState<StatusVariant[]>([])
 
     const [search, setSearch] = useState('');
@@ -137,14 +138,18 @@ export default function Home() {
     }
 
     useEffect(() => {
-        loadServices()
-    }, [])
-
-    useEffect(() => {
         if (route.params?.refresh) {
             loadServices()
         }
     }, [route.params])
+
+    useEffect(() => {
+        async function init() {
+            await bootstrapStorage()
+            await loadServices()
+        }
+        init()
+    }, [])
 
     if (loading) {
         return (
@@ -220,7 +225,7 @@ export default function Home() {
                 onApply={({ orderBy, status }) => {
                     setAppliedOrderBy(orderBy)
                     setAppliedStatus(status)
-                    setHasActiveFilter(status.length > 0 || orderBy !== 'highest')
+                    setHasActiveFilter(status.length > 0 || orderBy !== 'recent')
                     setShowModal(false)
                 }}
             />

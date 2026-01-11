@@ -3,6 +3,7 @@ import { ServiceProps, servicesMockPTBR, servicesMockENUS } from "@/mock/service
 
 export const STORAGE_KEYS = {
     SERVICES: '@app:services',
+    SERVICES_BOOTSTRAPPED: '@services_bootstrapped',
 }
 
 type Language = 'ptbr' | 'enus'
