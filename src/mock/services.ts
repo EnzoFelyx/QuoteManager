@@ -20,7 +20,7 @@ export type ServiceProps = {
     updatedAt: Date
 }
 
-export const servicesMock: ServiceProps[] = [
+export const servicesMockPTBR: ServiceProps[] = [
     {
         id: 'a1f9c3',
         title: 'Desenvolvimento de aplicativo de loja online',
@@ -163,3 +163,148 @@ export const servicesMock: ServiceProps[] = [
         updatedAt: new Date('2024-01-06'),
     },
 ]
+
+export const servicesMockENUS: ServiceProps[] = [
+    {
+        id: 'a1f9c3',
+        title: 'Online store app development',
+        client: 'Beta Technology Solutions',
+        status: 'approved',
+        value: 2680000,
+        discount: 5,
+        services: [
+            {
+                id: 'a1f9c3',
+                serviceName: 'Mobile Frontend',
+                serviceDescription: 'App development using React Native',
+                priceInCents: 1200000,
+                quantity: 1,
+            },
+            {
+                id: 'a121f9c3',
+                serviceName: 'Backend',
+                serviceDescription: 'API and business rules',
+                priceInCents: 830000,
+                quantity: 1,
+            },
+            {
+                id: 'a4341f9c3',
+                serviceName: 'Publishing',
+                serviceDescription: 'Deployment to app stores',
+                priceInCents: 200000,
+                quantity: 1,
+            },
+            {
+                id: 'a14525f9c3',
+                serviceName: 'UI/UX Design',
+                serviceDescription: 'Screen design and user experience',
+                priceInCents: 150000,
+                quantity: 1,
+            },
+            {
+                id: 'a1frwer9c3',
+                serviceName: 'Testing and QA',
+                serviceDescription: 'Functional testing and bug fixing',
+                priceInCents: 300000,
+                quantity: 1,
+            },
+        ],
+        createdAt: new Date('2024-01-10'),
+        updatedAt: new Date('2024-02-05'),
+    },
+    {
+        id: 'b7d4e2',
+        title: 'Digital marketing consulting',
+        client: 'Marketing Wizards',
+        status: 'draft',
+        value: 400000,
+        discount: 3,
+        services: [
+            {
+                id: 'b7d4e3232',
+                serviceName: 'Strategic planning',
+                serviceDescription: 'Market and competitor analysis',
+                priceInCents: 200000,
+                quantity: 1,
+            },
+            {
+                id: 'b7d4313e2',
+                serviceName: 'Campaign management',
+                serviceDescription: 'Google Ads and Meta Ads',
+                priceInCents: 100000,
+                quantity: 2,
+            },
+        ],
+        createdAt: new Date('2024-02-01'),
+        updatedAt: new Date('2024-02-12'),
+    },
+    {
+        id: 'c9a812',
+        title: 'SEO services',
+        client: 'SEO Masters',
+        status: 'sent',
+        value: 350000,
+        services: [
+            {
+                id: 'c923a812',
+                serviceName: 'On-page SEO',
+                serviceDescription: 'Content optimization',
+                priceInCents: 150000,
+                quantity: 1,
+            },
+            {
+                id: 'c9a121812',
+                serviceName: 'Technical SEO',
+                serviceDescription: 'Performance and indexing',
+                priceInCents: 200000,
+                quantity: 1,
+            },
+        ],
+        createdAt: new Date('2024-02-15'),
+        updatedAt: new Date('2024-02-20'),
+    },
+    {
+        id: 'd3f6b1',
+        title: 'Content creation',
+        client: 'Content Creators',
+        status: 'draft',
+        value: 250000,
+        services: [
+            {
+                id: 'd3f1231236b1',
+                serviceName: 'Blog articles',
+                serviceDescription: 'SEO-optimized content',
+                priceInCents: 50000,
+                quantity: 5,
+            },
+        ],
+        createdAt: new Date('2025-04-15'),
+        updatedAt: new Date('2025-06-20'),
+    },
+    {
+        id: 'e8c421',
+        title: 'Social media management',
+        client: 'Social Experts',
+        status: 'declined',
+        value: 180000,
+        services: [
+            {
+                id: 'e8c232421',
+                serviceName: 'Monthly planning',
+                serviceDescription: 'Editorial calendar',
+                priceInCents: 80000,
+                quantity: 1,
+            },
+            {
+                id: 'e8cfd421',
+                serviceName: 'Post creation',
+                serviceDescription: 'Design + copywriting',
+                priceInCents: 25000,
+                quantity: 4,
+            },
+        ],
+        createdAt: new Date('2026-01-05'),
+        updatedAt: new Date('2024-01-06'),
+    },
+]
+

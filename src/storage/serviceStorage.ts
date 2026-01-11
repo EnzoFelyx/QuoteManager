@@ -1,24 +1,24 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
-import { ServiceProps, servicesMock } from "@/mock/services"
+import { ServiceProps, servicesMockPTBR, servicesMockENUS } from "@/mock/services"
 
 export const STORAGE_KEYS = {
     SERVICES: '@app:services',
 }
+
+type Language = 'ptbr' | 'enus'
 
 export function generateId(): string {
     return Math.random().toString(16).slice(2, 8)
 }
 
 
-async function seedService() {
+async function seedService(language: Language) {
     const stored = await AsyncStorage.getItem(STORAGE_KEYS.SERVICES)
     if (stored) {
         return false
     }
-    await AsyncStorage.setItem(
-        STORAGE_KEYS.SERVICES,
-        JSON.stringify(servicesMock)
-    )
+    const data = language === 'ptbr' ? servicesMockPTBR : servicesMockENUS
+    await AsyncStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(data))
     return true
 }
 
