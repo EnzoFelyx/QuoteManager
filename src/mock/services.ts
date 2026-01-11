@@ -162,6 +162,56 @@ export const servicesMockPTBR: ServiceProps[] = [
         createdAt: new Date('2026-01-05'),
         updatedAt: new Date('2024-01-06'),
     },
+    {
+        id: 'f2a9d1',
+        title: 'Manutenção e suporte de aplicativo',
+        client: 'AppCare Solutions',
+        status: 'approved',
+        value: 220000,
+        services: [
+            {
+                id: 'f2a9d1-1',
+                serviceName: 'Correções e melhorias',
+                serviceDescription: 'Ajustes contínuos e pequenas evoluções',
+                priceInCents: 120000,
+                quantity: 1,
+            },
+            {
+                id: 'f2a9d1-2',
+                serviceName: 'Suporte técnico',
+                serviceDescription: 'Atendimento e monitoramento mensal',
+                priceInCents: 100000,
+                quantity: 1,
+            },
+        ],
+        createdAt: new Date('2024-03-10'),
+        updatedAt: new Date('2024-03-25'),
+    },
+    {
+        id: 'g5c7e4',
+        title: 'Integração com sistemas externos',
+        client: 'Enterprise Connect',
+        status: 'sent',
+        value: 480000,
+        services: [
+            {
+                id: 'g5c7e4-1',
+                serviceName: 'Integração com ERP',
+                serviceDescription: 'Sincronização de dados e processos',
+                priceInCents: 300000,
+                quantity: 1,
+            },
+            {
+                id: 'g5c7e4-2',
+                serviceName: 'Integração com gateway de pagamento',
+                serviceDescription: 'Pagamentos online e recorrentes',
+                priceInCents: 180000,
+                quantity: 1,
+            },
+        ],
+        createdAt: new Date('2024-04-05'),
+        updatedAt: new Date('2024-04-18'),
+    },
 ]
 
 export const servicesMockENUS: ServiceProps[] = [
@@ -305,6 +355,56 @@ export const servicesMockENUS: ServiceProps[] = [
         ],
         createdAt: new Date('2026-01-05'),
         updatedAt: new Date('2024-01-06'),
+    },
+    {
+        id: 'f2a9d1',
+        title: 'App maintenance and support',
+        client: 'AppCare Solutions',
+        status: 'approved',
+        value: 220000,
+        services: [
+            {
+                id: 'f2a9d1-1',
+                serviceName: 'Bug fixes and improvements',
+                serviceDescription: 'Ongoing adjustments and small enhancements',
+                priceInCents: 120000,
+                quantity: 1,
+            },
+            {
+                id: 'f2a9d1-2',
+                serviceName: 'Technical support',
+                serviceDescription: 'Monthly support and monitoring',
+                priceInCents: 100000,
+                quantity: 1,
+            },
+        ],
+        createdAt: new Date('2024-03-10'),
+        updatedAt: new Date('2024-03-25'),
+    },
+    {
+        id: 'g5c7e4',
+        title: 'External systems integration',
+        client: 'Enterprise Connect',
+        status: 'sent',
+        value: 480000,
+        services: [
+            {
+                id: 'g5c7e4-1',
+                serviceName: 'ERP integration',
+                serviceDescription: 'Data and process synchronization',
+                priceInCents: 300000,
+                quantity: 1,
+            },
+            {
+                id: 'g5c7e4-2',
+                serviceName: 'Payment gateway integration',
+                serviceDescription: 'Online and recurring payments',
+                priceInCents: 180000,
+                quantity: 1,
+            },
+        ],
+        createdAt: new Date('2024-04-05'),
+        updatedAt: new Date('2024-04-18'),
     },
 ]
 
