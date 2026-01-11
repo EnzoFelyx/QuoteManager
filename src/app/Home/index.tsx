@@ -205,7 +205,7 @@ export default function Home() {
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={{ gap: 8 }}
                     showsVerticalScrollIndicator={false}
-                    ListFooterComponent={<View style={{ height: 300 }} />}
+                    ListFooterComponent={<View style={{ height: 200 }} />}
                     renderItem={({ item }) => (
                         <ServiceItem item={item} />
                     )}
