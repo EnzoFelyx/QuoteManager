@@ -2,6 +2,8 @@
 
 Aplicativo mobile para criação, gerenciamento e compartilhamento de orçamentos, desenvolvido a partir de um projeto da [Rocketseat](https://www.rocketseat.com.br/).
 
+[Vídeo do projeto](https://youtu.be/8I1GBpph6jo)
+
 ## Sobre o Projeto
 
 O Quote Manager é uma aplicação mobile que permite aos usuários criar e gerenciar orçamentos de serviços de forma prática e intuitiva. Com ele, você pode:
@@ -164,6 +166,8 @@ Desenvolvido com base em projeto da [Rocketseat](https://www.rocketseat.com.br/)
 # Quote Manager (English Version)
 
 Mobile application for creating, managing, and sharing quotes, developed based on a [Rocketseat](https://www.rocketseat.com.br/) project.
+
+[Project video](https://www.youtube.com/watch?v=UodHUOd97Fw&feature=youtu.be) 
 
 ## About the Project
 
