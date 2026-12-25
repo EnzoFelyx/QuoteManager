@@ -99,7 +99,6 @@ npm start         # servidor de desenvolvimento (com o app já instalado)
 
 ## Limites conhecidos
 
-- O projeto não compila num sistema que diferencia maiúsculas, como o Linux: o código importa `pt_br.json`, e o arquivo se chama `pt_BR.json`.
 - Trocar o idioma não traduz os orçamentos de exemplo que já foram criados.
 - Não há testes automáticos.
 
