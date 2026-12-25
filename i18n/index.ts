@@ -2,8 +2,8 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
 
-import ptBR from '../config/locales/pt_br.json';
-import enUS from '../config/locales/en_us.json';
+import ptBR from '../config/locales/pt_BR.json';
+import enUS from '../config/locales/en_US.json';
 
 const resources = {
     pt_br: { translation: ptBR },

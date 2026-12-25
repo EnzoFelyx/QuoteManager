@@ -99,7 +99,6 @@ npm start         # development server (with the app already installed)
 
 ## Known limits
 
-- The project doesn't build on a case-sensitive system such as Linux: the code imports `pt_br.json`, and the file is named `pt_BR.json`.
 - Changing the language doesn't translate the sample quotes already created.
 - There are no automated tests.
 
